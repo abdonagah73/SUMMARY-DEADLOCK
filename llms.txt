@@ -1,0 +1,15 @@
+# Summary Deadlock — Operating Systems Lecture 8 (Chapter 7: Deadlocks)
+
+> Complete slide-by-slide illustrated study guide for Operating Systems Lecture 8 (Chapter 7: Deadlocks — Silberschatz, Galvin & Gagne, 9th Edition).
+
+## Live URL
+- https://abdonagah73.github.io/SUMMARY-DEADLOCK/
+
+## Key Topics Covered
+- **The Deadlock Problem & Bridge Crossing Analogy** (Slides 1–4): Mutual blocking over finite resources, preemption & rollback, starvation vs. deadlock.
+- **Computer Resource Types & OS Allocator** (Slides 5–7): Non-preemptable hardware (printers, disks) vs. preemptable resources (CPU, RAM).
+- **Deadlock Characterization** (Slide 8): Mutual Exclusion, Hold and Wait, No Preemption, Circular Wait (all 4 must hold simultaneously).
+- **System Model & Resource-Allocation Graphs (RAG)** (Slides 9–15): Request -> Use -> Release lifecycle, vertices `P` and `R`, request edge `Pi -> Rj`, assignment edge `Rj -> Pi`, cycle decision theorems.
+- **Deadlock Prevention** (Slides 16–17): Breaking each of the 4 conditions; strict ascending resource enumeration `F(Ri) < F(Rj)`.
+- **Deadlock Avoidance & Safe State** (Slides 18–25): Safe sequence `<P1, ..., Pn>`, Safe vs. Unsafe vs. Deadlock state space, single-instance RAG scheme with dashed Claim Edges.
+- **Banker's Algorithm & Worked Example** (Slides 26–30): `Available`, `Max`, `Allocation`, `Need = Max - Allocation`, Safety Algorithm, worked snapshot `T0` yielding `<P1, P3, P4, P0, P2>` (`Work`: `3,3,2 -> 5,3,2 -> 7,4,3 -> 7,4,5 -> 7,5,5 -> 10,5,7`).

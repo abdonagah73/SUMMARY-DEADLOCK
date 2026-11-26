@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 230" role="img" aria-label="Total Ordering of Resources Prevents Circular Wait">
+
+  <defs>
+    <style>
+      .t-title { font: 700 18px 'Inter', system-ui, sans-serif; fill: #1E1B4B; }
+      .t-sub   { font: 500 13px 'Inter', system-ui, sans-serif; fill: #475569; }
+      .t-lbl   { font: 600 14px 'Inter', system-ui, sans-serif; fill: #1E1B4B; }
+      .t-sm    { font: 500 12px 'Inter', system-ui, sans-serif; fill: #334155; }
+      .t-mono  { font: 600 13px 'JetBrains Mono', Consolas, monospace; fill: #1E1B4B; }
+      .t-inv   { font: 700 14px 'Inter', system-ui, sans-serif; fill: #FFFFFF; }
+    </style>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="840" height="230" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="420" y="34" text-anchor="middle" class="t-title">Why Total Resource Ordering Breaks Circular Wait</text>
+  <text x="420" y="54" text-anchor="middle" class="t-sub">Rule: Process holding Ri can ONLY request Rj if F(Rj) &gt; F(Ri) (strictly ascending)</text>
+
+  <rect x="55" y="88" width="160" height="68" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+  <text x="135" y="116" text-anchor="middle" class="t-lbl">Tape Drive</text>
+  <text x="135" y="138" text-anchor="middle" class="t-mono" style="fill:#4F46E5">F(R1) = 1</text>
+
+  <line x1="215" y1="122" x2="295" y2="122" stroke="#059669" stroke-width="3" marker-end="url(#arr-green)"/>
+  <text x="255" y="110" text-anchor="middle" class="t-sm" style="fill:#059669;font-weight:700">Allowed</text>
+
+  <rect x="300" y="88" width="160" height="68" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+  <text x="380" y="116" text-anchor="middle" class="t-lbl">Disk Drive</text>
+  <text x="380" y="138" text-anchor="middle" class="t-mono" style="fill:#4F46E5">F(R2) = 5</text>
+
+  <line x1="460" y1="122" x2="540" y2="122" stroke="#059669" stroke-width="3" marker-end="url(#arr-green)"/>
+  <text x="500" y="110" text-anchor="middle" class="t-sm" style="fill:#059669;font-weight:700">Allowed</text>
+
+  <rect x="545" y="88" width="160" height="68" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+  <text x="625" y="116" text-anchor="middle" class="t-lbl">Printer</text>
+  <text x="625" y="138" text-anchor="middle" class="t-mono" style="fill:#4F46E5">F(R3) = 12</text>
+
+  <!-- Forbidden backward arc -->
+  <path d="M 625 156 C 625 215, 135 215, 135 160" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arr-danger)"/>
+  <rect x="260" y="182" width="320" height="26" rx="8" fill="#FEF2F2" stroke="#DC2626"/>
+  <text x="420" y="199" text-anchor="middle" class="t-sm" style="fill:#991B1B;font-weight:700">✕ FORBIDDEN: Holding F=12 cannot request F=1!</text>
+</svg>

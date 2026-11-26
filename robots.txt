@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abdonagah73.github.io/SUMMARY-DEADLOCK/sitemap.xml

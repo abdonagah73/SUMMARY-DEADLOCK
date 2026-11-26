@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 290" role="img" aria-label="One-lane Bridge Crossing Deadlock Analogy">
+
+  <defs>
+    <style>
+      .t-title { font: 700 18px 'Inter', system-ui, sans-serif; fill: #1E1B4B; }
+      .t-sub   { font: 500 13px 'Inter', system-ui, sans-serif; fill: #475569; }
+      .t-lbl   { font: 600 14px 'Inter', system-ui, sans-serif; fill: #1E1B4B; }
+      .t-sm    { font: 500 12px 'Inter', system-ui, sans-serif; fill: #334155; }
+      .t-mono  { font: 600 13px 'JetBrains Mono', Consolas, monospace; fill: #1E1B4B; }
+      .t-inv   { font: 700 14px 'Inter', system-ui, sans-serif; fill: #FFFFFF; }
+    </style>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="290" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="440" y="34" text-anchor="middle" class="t-title">Slide 4: Bridge Crossing Example (Real-World Analogy)</text>
+  <text x="440" y="54" text-anchor="middle" class="t-sub">Single-lane bridge: each bridge section acts as a non-sharable resource</text>
+
+  <!-- Water -->
+  <rect x="250" y="76" width="380" height="140" rx="10" fill="#DBEAFE"/>
+  <text x="440" y="98" text-anchor="middle" class="t-sm" style="fill:#1D4ED8;font-weight:600">RIVER (Single-Direction Narrow Bridge)</text>
+
+  <!-- Left & Right Roads -->
+  <rect x="30" y="122" width="220" height="52" fill="#334155"/>
+  <rect x="630" y="122" width="220" height="52" fill="#334155"/>
+  <!-- Narrow Bridge Deck divided into sections -->
+  <rect x="250" y="130" width="126" height="36" fill="#475569" stroke="#F8FAFC" stroke-width="2"/>
+  <rect x="376" y="130" width="128" height="36" fill="#475569" stroke="#F8FAFC" stroke-width="2"/>
+  <rect x="504" y="130" width="126" height="36" fill="#475569" stroke="#F8FAFC" stroke-width="2"/>
+  <text x="313" y="184" text-anchor="middle" class="t-sm" style="fill:#1E3A8A;font-weight:700">Section R1</text>
+  <text x="440" y="184" text-anchor="middle" class="t-sm" style="fill:#1E3A8A;font-weight:700">Section R2</text>
+  <text x="567" y="184" text-anchor="middle" class="t-sm" style="fill:#1E3A8A;font-weight:700">Section R3</text>
+
+  <!-- Eastbound Car A -->
+  <rect x="285" y="135" width="95" height="26" rx="6" fill="#4F46E5"/>
+  <text x="332" y="152" text-anchor="middle" class="t-inv" style="font-size:12px">Car A →</text>
+
+  <!-- Westbound Car B -->
+  <rect x="498" y="135" width="95" height="26" rx="6" fill="#EA580C"/>
+  <text x="545" y="152" text-anchor="middle" class="t-inv" style="font-size:12px">← Car B</text>
+
+  <!-- Waiting queued cars -->
+  <rect x="135" y="135" width="85" height="26" rx="6" fill="#818CF8"/>
+  <text x="177" y="152" text-anchor="middle" class="t-inv" style="font-size:11px">Car A2 →</text>
+  <rect x="660" y="135" width="85" height="26" rx="6" fill="#FB923C"/>
+  <text x="702" y="152" text-anchor="middle" class="t-inv" style="font-size:11px">← Car B2</text>
+
+  <!-- Clash icon -->
+  <circle cx="440" cy="148" r="15" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.5"/>
+  <text x="440" y="153" text-anchor="middle" class="t-lbl" style="fill:#DC2626">✕</text>
+
+  <!-- Key Takeaways Bottom Pills -->
+  <rect x="30" y="230" width="265" height="44" rx="10" fill="#EEF2FF" stroke="#C7D2FE"/>
+  <text x="44" y="249" class="t-lbl" style="font-size:12px">Resource Mapping</text>
+  <text x="44" y="265" class="t-sm">Each bridge section = 1 resource</text>
+
+  <rect x="308" y="230" width="265" height="44" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="322" y="249" class="t-lbl" style="font-size:12px;fill:#065F46">Resolution (Preemption)</text>
+  <text x="322" y="265" class="t-sm">One side backs up (preempt &amp; rollback)</text>
+
+  <rect x="586" y="230" width="264" height="44" rx="10" fill="#FFF7ED" stroke="#FED7AA"/>
+  <text x="600" y="249" class="t-lbl" style="font-size:12px;fill:#9A3412">Starvation Risk</text>
+  <text x="600" y="265" class="t-sm">One side may wait forever if stream continues</text>
+</svg>

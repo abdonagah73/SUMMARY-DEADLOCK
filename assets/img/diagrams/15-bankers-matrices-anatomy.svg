@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 270" role="img" aria-label="Data Structures for the Bankers Algorithm">
+
+  <defs>
+    <style>
+      .t-title { font: 700 18px 'Inter', system-ui, sans-serif; fill: #1E1B4B; }
+      .t-sub   { font: 500 13px 'Inter', system-ui, sans-serif; fill: #475569; }
+      .t-lbl   { font: 600 14px 'Inter', system-ui, sans-serif; fill: #1E1B4B; }
+      .t-sm    { font: 500 12px 'Inter', system-ui, sans-serif; fill: #334155; }
+      .t-mono  { font: 600 13px 'JetBrains Mono', Consolas, monospace; fill: #1E1B4B; }
+      .t-inv   { font: 700 14px 'Inter', system-ui, sans-serif; fill: #FFFFFF; }
+    </style>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="270" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="440" y="34" text-anchor="middle" class="t-title">Slide 27: Data Structures for Banker's Algorithm (n Processes, m Resource Types)</text>
+
+  <!-- Available -->
+  <rect x="26" y="64" width="185" height="178" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="118" y="90" text-anchor="middle" class="t-lbl" style="fill:#065F46">Available [1 × m]</text>
+  <text x="118" y="112" text-anchor="middle" class="t-sm">Free instances right now</text>
+  <rect x="48" y="130" width="140" height="40" rx="8" fill="#FFFFFF" stroke="#059669"/>
+  <text x="118" y="155" text-anchor="middle" class="t-mono">[ 3 , 3 , 2 ]</text>
+  <text x="118" y="196" text-anchor="middle" class="t-sm">Available[j] = k</text>
+  <text x="118" y="214" text-anchor="middle" class="t-sm">⇒ k free of Rj</text>
+
+  <!-- Max -->
+  <rect x="230" y="64" width="195" height="178" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+  <text x="327" y="90" text-anchor="middle" class="t-lbl" style="fill:#3730A3">Max [n × m]</text>
+  <text x="327" y="112" text-anchor="middle" class="t-sm">A-priori ceiling per Pi</text>
+  <rect x="255" y="126" width="145" height="52" rx="8" fill="#FFFFFF" stroke="#818CF8"/>
+  <text x="327" y="148" text-anchor="middle" class="t-mono">P0: [7, 5, 3]</text>
+  <text x="327" y="168" text-anchor="middle" class="t-mono">P1: [3, 2, 2]</text>
+  <text x="327" y="204" text-anchor="middle" class="t-sm">Max[i,j] = max Rj</text>
+  <text x="327" y="222" text-anchor="middle" class="t-sm">Pi may ever request</text>
+
+  <!-- Minus sign -->
+  <text x="441" y="160" text-anchor="middle" class="t-title" style="font-size:28px;fill:#4F46E5">−</text>
+
+  <!-- Allocation -->
+  <rect x="458" y="64" width="195" height="178" rx="12" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="555" y="90" text-anchor="middle" class="t-lbl">Allocation [n × m]</text>
+  <text x="555" y="112" text-anchor="middle" class="t-sm">Currently held by Pi</text>
+  <rect x="483" y="126" width="145" height="52" rx="8" fill="#F8FAFC" stroke="#94A3B8"/>
+  <text x="555" y="148" text-anchor="middle" class="t-mono">P0: [0, 1, 0]</text>
+  <text x="555" y="168" text-anchor="middle" class="t-mono">P1: [2, 0, 0]</text>
+  <text x="555" y="204" text-anchor="middle" class="t-sm">Allocation[i,j] = k</text>
+  <text x="555" y="222" text-anchor="middle" class="t-sm">currently assigned</text>
+
+  <!-- Equals sign -->
+  <text x="668" y="160" text-anchor="middle" class="t-title" style="font-size:26px;fill:#EA580C">=</text>
+
+  <!-- Need -->
+  <rect x="684" y="64" width="172" height="178" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="770" y="90" text-anchor="middle" class="t-lbl" style="fill:#9A3412">Need [n × m]</text>
+  <text x="770" y="112" text-anchor="middle" class="t-sm">Remaining to finish</text>
+  <rect x="702" y="126" width="136" height="52" rx="8" fill="#FFFFFF" stroke="#EA580C"/>
+  <text x="770" y="148" text-anchor="middle" class="t-mono">P0: [7, 4, 3]</text>
+  <text x="770" y="168" text-anchor="middle" class="t-mono">P1: [1, 2, 2]</text>
+  <text x="770" y="204" text-anchor="middle" class="t-mono" style="font-size:12px;fill:#9A3412">Max − Allocation</text>
+</svg>

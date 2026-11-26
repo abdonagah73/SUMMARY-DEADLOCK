@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang-mode="bilingual">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Summary Deadlock — Operating Systems Lecture 8 (Chapter 7: Deadlocks) Complete Illustrated Guide</title>
+  <meta name="description" content="Complete slide-by-slide illustrated summary of Operating Systems Lecture 8 (Chapter 7: Deadlocks — Silberschatz 9th Ed.): definitions, 4 Coffman conditions, Resource-Allocation Graphs, Prevention, Avoidance, Safe State, Claim Edges, and interactive Banker's Algorithm simulator.">
+  <link rel="canonical" href="https://abdonagah73.github.io/SUMMARY-DEADLOCK/">
+
+  <!-- OpenGraph & Social Preview -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Summary Deadlock — Complete Illustrated OS Lecture 8 Study Guide">
+  <meta property="og:description" content="Every slide explained in detail with 30 visual diagrams, Resource-Allocation Graph walkthroughs, Deadlock Prevention & Avoidance, and an interactive Banker's Algorithm simulator.">
+  <meta property="og:url" content="https://abdonagah73.github.io/SUMMARY-DEADLOCK/">
+  <meta property="og:image" content="https://abdonagah73.github.io/SUMMARY-DEADLOCK/assets/img/og-summary-deadlock.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Summary Deadlock — OS Chapter 7 Complete Illustrated Guide">
+  <meta name="twitter:description" content="Complete slide-by-slide Deadlocks study guide with 30 diagrams, worked Banker's matrices, and self-check quiz.">
+  <meta name="twitter:image" content="https://abdonagah73.github.io/SUMMARY-DEADLOCK/assets/img/og-summary-deadlock.png">
+
+  <!-- Inline SVG Favicon (Zero network 404s) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234338CA'/%3E%3Ccircle cx='22' cy='22' r='8' fill='%23FFF'/%3E%3Crect x='36' y='36' width='16' height='16' rx='3' fill='%23FDBA74'/%3E%3Cpath d='M30 22h14v12M36 44H22V32' fill='none' stroke='%23FFF' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts: Inter, JetBrains Mono, IBM Plex Sans Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Summary Deadlock",
+        "url": "https://abdonagah73.github.io/SUMMARY-DEADLOCK/"
+      },
+      {
+        "@type": "LearningResource",
+        "name": "Operating Systems Lecture 8 Summary: Deadlocks (Chapter 7)",
+        "description": "Comprehensive slide-by-slide study guide covering the Deadlock Problem, Bridge Analogy, Preemptable vs Non-Preemptable Resources, Four Necessary Conditions, Resource-Allocation Graphs, Deadlock Prevention, Deadlock Avoidance, Safe State, RAG Claim Edges, and the Banker's Algorithm.",
+        "educationalLevel": "Undergraduate Computer Science",
+        "learningResourceType": ["Study Guide", "Simulation", "Quiz"],
+        "inLanguage": ["en", "ar"],
+        "url": "https://abdonagah73.github.io/SUMMARY-DEADLOCK/",
+        "image": "https://abdonagah73.github.io/SUMMARY-DEADLOCK/assets/img/og-summary-deadlock.png",
+        "isBasedOn": {
+          "@type": "Book",
+          "name": "Operating System Concepts (9th Edition) — Chapter 7: Deadlocks",
+          "author": ["Abraham Silberschatz", "Peter Baer Galvin", "Greg Gagne"]
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Operating Systems",
+            "item": "https://abdonagah73.github.io/SUMMARY-DEADLOCK/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Lecture 8: Deadlocks Summary",
+            "item": "https://abdonagah73.github.io/SUMMARY-DEADLOCK/#overview"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="progress-track" aria-hidden="true">
+    <div id="reading-progress" class="progress-bar"></div>
+  </div>
+
+  <!-- Top Sticky Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div style="display:flex;align-items:center;gap:0.5rem;">
+        <button type="button" id="mobile-menu-toggle" class="btn btn-icon mobile-menu-btn" aria-expanded="false" aria-controls="sidebar-nav" aria-label="Toggle lecture sections menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <a href="#overview" class="brand-link">
+          <span class="brand-mark" aria-hidden="true">OS</span>
+          <span>SUMMARY DEADLOCK</span>
+        </a>
+      </div>
+
+      <div class="header-controls">
+        <button type="button" id="lang-toggle" class="btn" aria-pressed="false" title="Switch between Bilingual (EN + Arabic) and English-only view">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span class="lang-label">English Only</span>
+        </button>
+
+        <button type="button" id="theme-toggle" class="btn" aria-pressed="false" aria-label="Toggle dark and light theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="theme-label btn-label-hide-sm">Dark</span>
+        </button>
+
+        <a href="#bankers-example" class="btn btn-primary">
+          <span class="btn-label-hide-sm">Interactive</span> Simulator
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3-Column Documentation Layout -->
+  <div class="docs-shell">
+    <!-- Left Navigation Sidebar -->
+    <nav id="sidebar-nav" class="sidebar-nav" aria-label="Lecture 8 sections">
+      <p class="nav-group-label">Part I — Fundamentals</p>
+      <ul class="nav-list">
+        <li><a href="#overview" class="nav-link is-active"><span>Overview &amp; Objectives</span><span class="slide-pill">S1–2</span></a></li>
+        <li><a href="#deadlock-problem" class="nav-link"><span>1. The Deadlock Problem</span><span class="slide-pill">S3</span></a></li>
+        <li><a href="#bridge-example" class="nav-link"><span>2. Bridge Crossing</span><span class="slide-pill">S4</span></a></li>
+        <li><a href="#resource-types" class="nav-link"><span>3. Resource Types</span><span class="slide-pill">S5</span></a></li>
+        <li><a href="#os-context" class="nav-link"><span>4. OS Resource Allocator</span><span class="slide-pill">S6–7</span></a></li>
+      </ul>
+
+      <p class="nav-group-label">Part II — Characterization &amp; RAG</p>
+      <ul class="nav-list">
+        <li><a href="#characterization" class="nav-link"><span>5. Four Conditions</span><span class="slide-pill">S8</span></a></li>
+        <li><a href="#system-model" class="nav-link"><span>6. System Model</span><span class="slide-pill">S9</span></a></li>
+        <li><a href="#rag-graphs" class="nav-link"><span>7. Allocation Graphs</span><span class="slide-pill">S10–15</span></a></li>
+      </ul>
+
+      <p class="nav-group-label">Part III — Prevention &amp; Avoidance</p>
+      <ul class="nav-list">
+        <li><a href="#handling-methods" class="nav-link"><span>8. Handling Methods</span><span class="slide-pill">S16</span></a></li>
+        <li><a href="#prevention" class="nav-link"><span>9. Deadlock Prevention</span><span class="slide-pill">S17</span></a></li>
+        <li><a href="#avoidance-safe" class="nav-link"><span>10. Avoidance &amp; Safe State</span><span class="slide-pill">S18–21</span></a></li>
+        <li><a href="#rag-avoidance" class="nav-link"><span>11. RAG Claim Edges</span><span class="slide-pill">S22–25</span></a></li>
+      </ul>
+
+      <p class="nav-group-label">Part IV — Banker's &amp; Practice</p>
+      <ul class="nav-list">
+        <li><a href="#bankers-theory" class="nav-link"><span>12. Banker's Algorithm</span><span class="slide-pill">S26–28</span></a></li>
+        <li><a href="#bankers-example" class="nav-link"><span>13. Worked Example &amp; Sim</span><span class="slide-pill">S29–30</span></a></li>
+        <li><a href="#detection-recovery" class="nav-link"><span>14. Detection &amp; Recovery</span><span class="slide-pill">Obj 4</span></a></li>
+        <li><a href="#glossary" class="nav-link"><span>15. Equations &amp; Glossary</span><span class="slide-pill">Ref</span></a></li>
+        <li><a href="#self-quiz" class="nav-link"><span>16. Exam Self-Check Quiz</span><span class="slide-pill">10 Qs</span></a></li>
+      </ul>
+    </nav>
+
+    <!-- Main Content Column -->
+    <main id="main-content" class="main-prose">
+      <!-- Hero -->
+      <div class="hero-card">
+        <div class="hero-eyebrow">Operating System Concepts (9th Ed.) • Lecture 8 / Chapter 7</div>
+        <h1>Summary Deadlock: Complete Slide-by-Slide Visual Guide</h1>
+        <p class="hero-lead">
+          Every definition, example, Resource-Allocation Graph, condition table, equation, and matrix trace from Lecture 8 explained clearly—with 30 illustrations and a live step-by-step Banker's Algorithm simulator.
+        </p>
+        <div class="hero-actions">
+          <a href="#deadlock-problem" class="btn hero-btn-light">Start Reading from Slide 1</a>
+          <a href="#bankers-example" class="btn hero-btn-ghost">Jump to Banker's Simulator</a>
+          <button type="button" class="btn hero-btn-ghost" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+
+      <!-- SECTION 0: Overview & Objectives (Slides 1-2) -->
+      <section id="overview" class="study-section">
+        <div class="section-meta">
+          <span class="slide-badge">Slides 1 – 2 • Title &amp; Lecture Objectives</span>
+        </div>
+        <h2>Lecture Objectives &amp; Complete Chapter Map</h2>
+        <p>
+          Based on <strong>Silberschatz, Galvin, and Gagne — Operating System Concepts (9th Edition), Chapter 7: Deadlocks</strong>, this lecture builds a complete mental model of why processes freeze waiting for one another and how an operating system handles that risk.
+        </p>
+        <ul>
+          <li><strong>Understand the Deadlock Problem:</strong> How competing processes block permanently over finite, non-sharable system resources.</li>
+          <li><strong>Deadlock Prevention:</strong> Designing OS rules so at least one of the four necessary conditions can never occur.</li>
+          <li><strong>Deadlock Avoidance:</strong> Using advance maximum-demand claims (RAG Claim Edges &amp; Banker's Algorithm) to keep the system in a guaranteed <strong>Safe State</strong>.</li>
+          <li><strong>Deadlock Detection &amp; Recovery:</strong> Allowing the system to run without upfront restrictions, detecting cycles when they happen, and recovering via preemption or termination.</li>
+        </ul>
+
+        <div class="ar-note" lang="ar" dir="rtl">
+          <span class="ar-note-label">الفكرة ببساطة (ملخص السلايد ١–٢):</span>
+          المحاضرة كلها بتجاوب على سؤالين: يعني إيه <bdi>Deadlock</bdi> وإمتى بيحصل في نظام التشغيل؟ وإزاي الـ <bdi>OS</bdi> بيتعامل معاه بـ ٣ طرق رئيسية: إما <strong>يمنعه من الأساس</strong> (<bdi>Prevention</bdi>)، أو <strong>يتجنبه بالذكاء قبل ما يقع فيه</strong> (<bdi>Avoidance</bdi> زي خوارزمية البنك)، أو <strong>يسيبه يحصل وبعدين يكتشفه ويصلحه</strong> (<bdi>Detection &amp; Recovery</bdi>).
+        </div>
+
+        <figure class="figure-card">
+          <div class="figure-media">
+            <img src="assets/img/diagrams/01-lecture-roadmap.svg" width="920" height="250" alt="Complete 5-stage visual roadmap of Lecture 8 from Slides 1 to 30" fetchpriority="high">
+            <span class="zoom-hint">Click to zoom</span>
+          </div>
+          <figcaption>Figure 0.1 — Complete slide-to-concept roadmap covering all 30 slides of Lecture 8.</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <div class="figure-media">
+            <img src="assets/img/slides/slide-dino-cover-1.jpg" width="1200" height="912" loading="lazy" alt="Silberschatz Operating System Concepts 9th Edition textbook cover illustration">
+            <span class="zoom-hint">Click to zoom</span>
+          </div>
+          <figcaption>Figure 0.2 — Original Slide 1 Master Artwork from Silberschatz, Galvin &amp; Gagne, <em>Operating System Concepts</em> (9th Ed.).</figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 1: The Deadlock Problem (Slide 3) -->
+      <section id="deadlock-problem" class="study-section">
+        <div class="section-meta">
+          <span class="slide-badge">Slide 3 • Core Definition &amp; Disk Example</span>
+        </div>
+        <h2>1. The Deadlock Problem</h2>
+
+        <div class="callout callout-def">
+          <div class="callout-title">Formal Definition (Slide 3)</div>
+          <p>
+            A <strong>deadlock</strong> is <em>a set of blocked processes each holding a resource and waiting to acquire a resource held by another process in the set.</em>
+          </p>
+        </div>
+
+        <h3>Classic Hardware Example: Two Disk Drives</h3>
+        <p>
+          Suppose a computer system has exactly <strong>2 disk drives</strong> (<code>Disk Drive 1</code> and <code>Disk Drive 2</code>), and two concurrent processes <code>P1</code> and <code>P2</code> execute together:
+        </p>
+        <ol>
+          <li><code>P1</code> requests and acquires <strong>Disk Drive 1</strong>; simultaneously, <code>P2</code> requests and acquires <strong>Disk Drive 2</strong>.</li>
+          <li>Next, <code>P1</code> needs <strong>Disk Drive 2</strong> to copy files across disks, so <code>P1</code> blocks waiting for <code>P2</code> to release it.</li>
+          <li>At the same time, <code>P2</code> needs <strong>Disk Drive 1</strong>, so <code>P2</code> blocks waiting for <code>P1</code> to release it.</li>
+          <li>Neither process can ever advance or release what it holds—both remain frozen forever.</li>
+        </ol>
+
+        <div class="ar-note" lang="ar" dir="rtl">
+          <span class="ar-note-label">شرح بالعربي (سلايد ٣):</span>
+          الـ <bdi>Deadlock</bdi> معناه "تجمّد متبادل": مجموعة عمليات (<bdi>Processes</bdi>) كل واحدة فيهم ماسكة مورد (<bdi>Resource</bdi>) في إيدها، وواقفة مستنية مورد تاني ممسوك في إيد عملية تانية معاها في نفس المجموعة. في مثال الهاردين: <bdi>P1</bdi> حاجز الهارد الأول ومستني التاني، و<bdi>P2</bdi> حاجز التاني ومستني الأول — فالاتنين هيفضلوا واقفين للأبد!
+        </div>
+
+        <div class="visual-grid">
+          <figure class="figure-card">
+            <div class="figure-media">
+              <img src="assets/img/diagrams/02-two-disks-deadlock.svg" width="860" height="320" loading="lazy" alt="Diagram showing P1 holding Disk Drive 1 waiting for Disk Drive 2 while P2 holds Disk Drive 2 waiting for Disk Drive 1">
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <figcaption>Figure 1.1 — Annotated cycle view of the 2-disk-drive deadlock between <code>P1</code> and <code>P2</code>.</figcaption>
+          </figure>
+
+          <figure class="figure-card">
+            <div class="figure-media">
+              <img src="assets/img/slides/slide-deadlock-disks.png" width="264" height="212" loading="lazy" alt="Original lecture slide illustration of P1 and P2 crossing arrows over Disk drive 1 and Disk drive 2">
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <figcaption>Figure 1.2 — Original Lecture Slide diagram: <code>P1</code> and <code>P2</code> deadlocked across Disk drive 1 &amp; Disk drive 2.</figcaption>
+          </figure>
+        </div>
+
+        <details class="personal-note-details">
+          <summary>+ Add / Edit My Personal Study Notes for §1</summary>
+          <textarea class="personal-note-area" data-note-id="sec1" aria-label="Personal study notes for Section 1 The Deadlock Problem" placeholder="Write your own notes or summary sentences here (saved automatically in your browser)..."></textarea>
+        </details>
+      </section>
+
+      <!-- SECTION 2: Bridge Crossing Example (Slide 4) -->
+      <section id="bridge-example" class="study-section">
+        <div class="section-meta">
+          <span class="slide-badge">Slide 4 • Real-World Analogy</span>
+        </div>
+        <h2>2. Bridge Crossing Example</h2>
+        <p>
+          To visualize how resources, preemption, rollback, and starvation behave in practice, Slide 4 models a narrow <strong>single-lane bridge</strong> where traffic can only flow in <strong>one direction at a time</strong>:
+        </p>
+        <ul>
+          <li><strong>Resources = Bridge Sections:</strong> Each physical segment of the narrow bridge acts as a single-instance resource that only one car can occupy at a moment.</li>
+          <li><strong>How Deadlock Occurs:</strong> If an eastbound car enters the left end while a westbound car enters the right end, they meet nose-to-nose in the middle. Each car holds the bridge section beneath it and waits for the section directly ahead.</li>
+          <li><strong>Resolution via Preemption &amp; Rollback:</strong> The deadlock can only be resolved if one car <strong>backs up</strong>—meaning the system <strong>preempts</strong> its bridge segments and <strong>rolls the process back</strong> to the bridge entrance. If multiple cars queued behind it, several cars must back up together.</li>
+          <li><strong>Starvation Is Possible:</strong> Even without a deadlock, if a continuous stream of eastbound cars keeps crossing, a westbound car waiting at the opposite end may wait indefinitely (<em>starvation</em>).</li>
+        </ul>
+
+        <div class="callout callout-warn">
+          <div class="callout-title">Important Distinction: Deadlock vs. Starvation</div>
+          <p>
+            In a <strong>deadlock</strong>, <em>no</em> process in the cycle can make progress because each waits on another blocked process. In <strong>starvation</strong>, the system as a whole keeps moving (cars keep crossing one way), while a specific waiting process is repeatedly bypassed.
+          </p>
+        </div>
+
+        <div class="ar-note" lang="ar" dir="rtl">
+          <span class="ar-note-label">شرح بالعربي (سلايد ٤ — مثال الكوبري الضيق):</span>
+          تخيل كوبري حارة واحدة بيمشي في اتجاه واحد بس: كل جزء من أرضية الكوبري هو <bdi>Resource</bdi>. لو عربية دخلت من اليمين وعربية من الشمال واتقابلوا في النص، كده حصل <bdi>Deadlock</bdi>. الحل الوحيد إن عربية فيهم ترجع بضهرها لبداية الكوبري (وده في الـ <bdi>OS</bdi> اسمه <strong><bdi>Preemption &amp; Rollback</bdi></strong> يعني نسحب منها المورد ونرجّعها لنقطة البداية). ولاحظ إن الـ <strong><bdi>Starvation</bdi></strong> (المجاعة) ممكن يحصل لو طابور عربيات من ناحية واحدة فضل معدي من غير توقف، فالعربية اللي مستنية الناحية التانية مش عارفة تدخل أبداً رغم إن مفيش <bdi>Deadlock</bdi>!
+        </div>
+
+        <figure class="figure-card">
+          <div class="figure-media">
+            <img src="assets/img/diagrams/03-bridge-crossing.svg" width="880" height="290" loading="lazy" alt="Single-lane bridge crossing diagram showing Car A and Car B stuck head-on across sections R1 R2 R3">
+            <span class="zoom-hint">Click to zoom</span>
+          </div>
+          <figcaption>Figure 2.1 — Bridge Crossing Analogy mapping bridge sections to resources, backing up to preemption/rollback, and one-way traffic to starvation.</figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 3: Types of Resources in Computer (Slide 5) -->
+      <section id="resource-types" class="study-section">
+        <div class="section-meta">
+          <span class="slide-badge">Slide 5 • Preemptable vs. Non-Preemptable</span>
+        </div>
+        <h2>3. Types of Resources in a Computer System</h2>
+        <p>
+          Slide 5 highlights a fundamental property of computer resources that governs whether the OS can forcibly reassign them:
+        </p>
+        <div class="cards-grid-2">
+          <div class="mini-card">
+            <h3>Non-Preemptable Resources (General Case)</h3>
+            <p>
+              <strong>In general, resources allocated to a process are NOT pre-emptable.</strong> Once granted, taking the resource away before the process finishes corrupts work or causes failure (for example: a <strong>printer</strong> mid-document, a DVD burner, or a mutex lock protecting shared state).
+            </p>
+          </div>
+          <div class="mini-card">
+            <h3>Preemptable Resources (Special Cases)</h3>
+            <p>
+              <strong>Sometimes resources ARE pre-emptable.</strong> Their exact state can be saved cleanly and restored later without data loss—such as the <strong>CPU</strong> (registers saved in the PCB during a context switch) or <strong>Main Memory / RAM</strong> (pages swapped to disk and paged back in).
+            </p>
+          </div>
+        </div>
+
+        <div class="ar-note" lang="ar" dir="rtl">
+          <span class="ar-note-label">شرح بالعربي (سلايد ٥):</span>
+          القاعدة العامة في الكمبيوتر إن الموارد <strong>غير قابلة للسحب القسري (<bdi>Non-preemptable</bdi>)</strong> زي الطابعة (<bdi>Printer</bdi>) — مينفعش تاخد الطابعة من عملية في نص الورقة وتديها لعملية تانية وإلا الورق هيدخل في بعضه! لكن بعض الموارد <strong>قابلة للسحب (<bdi>Preemptable</bdi>)</strong> زي الـ <bdi>RAM</bdi> والـ <bdi>CPU</bdi> لأن النظام يقدر يحفظ حالتهم في الـ <bdi>Disk / PCB</bdi> ويرجّعهم تاني من غير أي خسارة، وعشان كده الـ <bdi>Deadlock</bdi> دايماً بيحصل بسبب الموارد الـ <bdi>Non-preemptable</bdi>.
+        </div>
+
+        <figure class="figure-card">
+          <div class="figure-media">
+            <img src="assets/img/diagrams/04-preemptable-vs-nonpreemptable.svg" width="860" height="260" loading="lazy" alt="Comparison chart between non-preemptable resources like printers and preemptable resources like RAM and CPU">
+            <span class="zoom-hint">Click to zoom</span>
+          </div>
+          <figcaption>Figure 3.1 — Why non-preemptable resources drive deadlocks while preemptable resources can be context-switched or swapped.</figcaption>
+        </figure>
+
+        <div class="visual-grid">
+          <figure class="figure-card">
+            <div class="figure-media">
+              <img src="assets/img/slides/slide-resource-ram.png" width="201" height="57" loading="lazy" alt="Original lecture slide photo of a computer RAM memory module">
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <figcaption>Figure 3.2 — Original Slide 5 visual: Main Memory (RAM) — a <strong>preemptable</strong> resource (via swapping).</figcaption>
+          </figure>
+
+          <figure class="figure-card">
+            <div class="figure-media">
+              <img src="assets/img/slides/slide-resource-printer.png" width="181" height="131" loading="lazy" alt="Original lecture slide photo of a desktop inkjet printer">
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <figcaption>Figure 3.3 — Original Slide 5 visual: Hardware Printer — a classic <strong>non-preemptable</strong>, mutually exclusive resource.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Deadlock in Computer System (Slides 6-7) -->
+      <section id="os-context" class="study-section">
+        <div class="section-meta">
+          <span class="slide-badge">Slides 6 – 7 • OS as Resource Allocator</span>
+        </div>
+        <h2>4. Deadlock in a Computer System</h2>
+        <p>
+          Slides 6 and 7 place deadlocks inside the core responsibility of an operating system:
+        </p>
+        <ul>
+          <li>A computer system consists of a <strong>finite number of resources</strong> (CPU cores, memory frames, disk drives, tape drives, printers, files, locks) that must be distributed among a number of <strong>competing processes</strong>.</li>
+          <li>An <strong>operating system acts as a resource allocator</strong>: many of these resources can be allocated to <strong>only one process at a time</strong>.</li>
+          <li>Whenever competing processes hold exclusive resources while requesting others, circular dependency can lock the allocator unless carefully managed.</li>
+        </ul>
+
+        <div class="ar-note" lang="ar" dir="rtl">
+          <span class="ar-note-label">شرح بالعربي (سلايد ٦–٧):</span>
+          أي جهاز كمبيوتر مواردُه <strong>محدودة (<bdi>Finite</bdi>)</strong>، وفيه عمليات كتير بتتنافس عليها (<bdi>Competing Processes</bdi>). وظيفة نظام التشغيل إنه شغال <strong>موزّع موارد (<bdi>Resource Allocator</bdi>)</strong>، وبما إن موارد كتير مينفعش يستخدمها غير عملية واحدة في اللحظة الواحدة، التنافس العشوائي بدون قواعد بيولّد <bdi>Deadlock</bdi> زي الشكل التوضيحي تحت.
+        </div>
+
+        <div class="visual-grid">
+          <figure class="figure-card">
+            <div class="figure-media">
+              <img src="assets/img/slides/slide-os-allocator.png" width="294" height="212" loading="lazy" alt="Original slide 6 diagram showing Processes P1 and P2 mediated by the Operating System block to access resources R1 through R5">
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <figcaption>Figure 4.1 — Original Slide 6 diagram: The Operating System mediating between competing processes (<code>P1, P2</code>) and finite resources (<code>R1–R5</code>).</figcaption>
+          </figure>
+
+          <figure class="figure-card">
+            <div class="figure-media">
+              <img src="assets/img/slides/slide-deadlock-abstract.png" width="175" height="164" loading="lazy" alt="Original slide 7 diagram showing P1 holding R1 requesting R2 while P2 holds R2 requesting R1">
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <figcaption>Figure 4.2 — Original Slide 7 diagram: Abstract deadlock cycle where <code>P1</code> holds <code>R1</code> (dashed upward arrow) &amp; requests <code>R2</code> (solid arrow), while <code>P2</code> holds <code>R2</code> &amp; requests <code>R1</code>.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Deadlock Characterization (Slide 8) -->
+      <section id="characterization" class="study-section">
+        <div class="section-meta">
+          <span class="slide-badge">Slide 8 • The 4 Necessary Conditions</span>
+        </div>
+        <h2>5. Deadlock Characterization (Four Necessary Conditions)</h2>
+
+        <div class="callout callout-danger">
+          <div class="callout-title">Crucial Rule (Slide 8)</div>
+          <p>
+            A deadlock may arise if and only if <strong>all four conditions hold simultaneously</strong> in the system. If even one condition is absent, deadlock is impossible.
+          </p>
+        </div>
+
+        <ol>
+          <li>
+            <strong>Mutual Exclusion:</strong> Only one process at a time can use a resource in a non-sharable mode. If another process requests that resource, the requesting process must be delayed until the resource has been released.
+          </li>
+          <li>
+            <strong>Hold and Wait:</strong> A process must currently be holding at least one resource and waiting to acquire additional resources that are currently being held by other processes.
+          </li>
+          <li>
+            <strong>No Preemption:</strong> Once a process holds a resource, it cannot be taken away from it by force. The resource can be released <em>only voluntarily</em> by the process holding it, after that process has completed its task.
+          </li>
+          <li>
+            <strong>Circular Wait:</strong> There exists a closed set <code>{P0, P1, …, Pn}</code> of waiting processes such that <code>P0</code> is waiting for a resource held by <code>P1</code>, <code>P1</code> is waiting for a resource held by <code>P2</code>, …, <code>Pn−1</code> is waiting for a resource held by <code>Pn</code>, and <code>Pn</code> is waiting for a resource held by <code>P0</code>.
+          </li>
+        </ol>
+
+        <div class="ar-note" lang="ar" dir="rtl">
+          <span class="ar-note-label">شرح بالعربي (سلايد ٨ — شروط حدوث الـ Deadlock الأربعة):</span>
+          سؤال امتحانات أساسي! الـ <bdi>Deadlock</bdi> مستحيل يحصل غير لو الـ <strong>٤ شروط دول اتحققوا مع بعض في نفس اللحظة</strong>:
+          <br>١. <strong><bdi>Mutual Exclusion</bdi> (الاستبعاد المتبادل):</strong> المورد بياخده <bdi>Process</bdi> واحد بس في نفس الوقت.
+          <br>٢. <strong><bdi>Hold and Wait</bdi> (امسك واستنى):</strong> العملية ماسكة مورد فعلاً وفي نفس الوقت مستنية مورد تاني مع غيرها.
+          <br>٣. <strong><bdi>No Preemption</bdi> (عدم السحب بالإجبار):</strong> محدش يقدر ياخد المورد غصب عن العملية؛ لازم تسيبه بإرادتها لما تخلص.
+          <br>٤. <strong><bdi>Circular Wait</bdi> (الانتظار الدائري):</strong> حلقة مقفولة <bdi>P0</bdi> مستني <bdi>P1</bdi>، و<bdi>P1</bdi> مستني <bdi>P2</bdi> ... لحد <bdi>Pn</bdi> اللي مستني <bdi>P0</bdi>.
+        </div>
+
+        <figure class="figure-card">
+          <div class="figure-media">
+            <img src="assets/img/diagrams/05-coffman-four-conditions.svg" width="880" height="340" loading="lazy" alt="2x2 visual chart of the 4 necessary conditions: Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait">
+            <span class="zoom-hint">Click to zoom</span>
+          </div>
+          <figcaption>Figure 5.1 — All 4 Coffman conditions must hold simultaneously for deadlock to arise.</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <div class="figure-media">
+            <img src="assets/img/diagrams/06-circular-wait-ring.svg" width="760" height="280" loading="lazy" alt="Closed circular wait chain from P0 to P1 to P2 to Pn and back to P0">
+            <span class="zoom-hint">Click to zoom</span>
+          </div>
+          <figcaption>Figure 5.2 — Visualizing the formal Circular Wait chain <code>{P0, P1, …, Pn}</code>.</figcaption>
+        </figure>
+
+        <details class="personal-note-details">
+          <summary>+ Add / Edit My Personal Study Notes for §5</summary>
+          <textarea class="personal-note-area" data-note-id="sec5" aria-label="Personal study notes for Section 5 Deadlock Characterization" placeholder="Write your own summary of the 4 necessary conditions..."></textarea>
+        </details>
+      </section>
+
+      <!-- SECTION 6: System Model: Resources (Slide 9) -->
+      <section id="system-model" class="study-section">
+        <div class="section-meta">
+          <span class="slide-badge">Slide 9 • System Model &amp; Resource Lifecycle</span>
+        </div>
+        <h2>6. System Model: Resources</h2>
+        <p>
+          To analyze deadlocks mathematically, Slide 9 defines the formal system model:
+        </p>
+        <ul>
+          <li><strong>Resource Types:</strong> The system consists of a finite set of resource types <code>R1, R2, …, Rm</code> (such as CPU cycles, memory space, and I/O devices).</li>
+          <li><strong>Instances (<code>Wi</code>):</strong> Each resource type <code>Ri</code> has <code>Wi</code> identical instances (for example, if a lab server has 2 identical printers of type <code>R1</code>, then <code>W1 = 2</code>).</li>
+          <li><strong>Three-Phase Resource Utilization Protocol:</strong> Under normal operation, a process may utilize a resource only in the following strict sequence:
+            <ol>
+              <li><strong>Request:</strong> The process requests the resource. If the request cannot be granted immediately (e.g., all <code>Wi</code> instances are busy), the requesting process must wait until it can acquire the resource.</li>
+              <li><strong>Use:</strong> The process can operate on the resource (for instance, if the resource is a printer, the process prints on it).</li>
+              <li><strong>Release:</strong> The process releases the resource voluntarily once finished, making the instance available again.</li>
+            </ol>
+          </li>
+        </ul>
+
+        <div class="ar-note" lang="ar" dir="rtl">
+          <span class="ar-note-label">شرح بالعربي (سلايد ٩ — نموذج النظام):</span>
+          النظام فيه أنواع موارد <bdi>R1, R2, …, Rm</bdi>، وكل نوع <bdi>Ri</bdi> ليه عدد نسخ اسمها <bdi>Wi</bdi> (يعني مثلاً نوع المورد "طابعة" ممكن يكون منه نسختين <bdi>W = 2</bdi>). وأي عملية عشان تتعامل مع أي مورد لازم تمر بـ ٣ خطوات بالترتيب: <strong>تطلب (<bdi>Request</bdi>) ← تستخدم (<bdi>Use</bdi>) ← تسيب المورد (<bdi>Release</bdi>)</strong>.
+        </div>
+
+        <figure class="figure-card">
+          <div class="figure-media">
+            <img src="assets/img/diagrams/07-resource-lifecycle.svg" width="860" height="230" loading="lazy" alt="Three-step resource lifecycle flowchart: Step 1 Request, Step 2 Use, Step 3 Release">
+            <span class="zoom-hint">Click to zoom</span>
+          </div>
+          <figcaption>Figure 6.1 — Slide 9 resource utilization protocol: Request → Use → Release.</figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 7: Resource-Allocation Graphs (Slides 10-15) -->
+      <section id="rag-graphs" class="study-section">
+        <div class="section-meta">
+          <span class="slide-badge">Slides 10 – 15 • Resource-Allocation Graph (RAG) &amp; Cycle Rules</span>
+        </div>
+        <h2>7. System Model: Resource-Allocation Graph (RAG)</h2>
+        <p>
+          Deadlocks can be described precisely using a directed graph called a <strong>System Resource-Allocation Graph</strong>, <code>G = (V, E)</code>, consisting of a set of vertices <code>V</code> and a set of directed edges <code>E</code>.
+        </p>
+
+        <h3>7.1 Graph Vertices &amp; Directed Edges (Slides 10–11)</h3>
+        <ul>
+          <li><strong>Vertices <code>V</code> are partitioned into two disjoint sets:</strong>
+            <ul>
+              <li><code>P = {P1, P2, …, Pn}</code> — the set consisting of all active <strong>processes</strong> in the system (drawn as <strong>circles</strong>).</li>
+              <li><code>R = {R1, R2, …, Rm}</code> — the set consisting of all <strong>resource types</strong> in the system (drawn as <strong>rectangles</strong> containing one dot per instance).</li>
+            </ul>
+          </li>
+          <li><strong>Directed Edges <code>E</code> come in two types:</strong>
+            <ul>
+              <li><strong>Request Edge (<code>Pi → Rj</code>):</strong> A directed arrow from process circle <code>Pi</code> to the outer border of resource rectangle <code>Rj</code>, signifying that <code>Pi</code> has requested an instance of <code>Rj</code> and is currently waiting for it.</li>
+              <li><strong>Assignment Edge (<code>Rj → Pi</code>):</strong> A directed arrow starting from a <em>specific dot</em> inside <code>Rj</code> and pointing to process <code>Pi</code>, signifying that an instance of <code>Rj</code> has been allocated to (and is held by) <code>Pi</code>. When a request is fulfilled, the request edge transforms instantaneously into an assignment edge!</li>
+            </ul>
+          </li>
+        </ul>
+
+        <figure class="figure-card">
+          <div class="figure-media">
+            <img src="assets/img/diagrams/08-rag-notation-legend.svg" width="880" height="260" loading="lazy" alt="Visual key of Resource Allocation Graph symbols: Process circle Pi, Resource rectangle Rj with 4 dots, Request edge Pi to Rj, and Assignment edge Rj dot to Pi">
+            <span class="zoom-hint">Click to zoom</span>
+          </div>
+          <figcaption>Figure 7.1 — Visual legend for Slides 10–11: notice how a Request Edge points to the rectangle border while an Assignment Edge originates at an interior dot.</figcaption>
+        </figure>
+
+        <h3>7.2 Three Walkthrough Cases from the Slides (Slides 12, 13, 14)</h3>
+
+        <div class="visual-grid">
+          <!-- Case 1: Slide 12 -->
+          <figure class="figure-card">
+            <div class="figure-media">
+              <img src="assets/img/slides/slide-rag-example.png" width="510" height="758" loading="lazy" alt="Slide 12 example of a Resource Allocation Graph with P1 P2 P3 and R1 R2 R3 R4 and no cycles">
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <figcaption>
+              <strong>Case A — Slide 12 (No Cycle ⇒ No Deadlock):</strong><br>
+              Instances: <code>R1(1), R2(2), R3(1), R4(3)</code>.<br>
+              <code>P1</code> holds 1 of <code>R2</code> &amp; requests <code>R1</code>; <code>P2</code> holds <code>R1</code> + 1 of <code>R2</code> &amp; requests <code>R3</code>; <code>P3</code> holds <code>R3</code> and waits for nothing! Since <code>P3</code> finishes, releases <code>R3</code> → <code>P2</code> finishes → <code>P1</code> finishes. <strong>No cycle, no deadlock.</strong>
+            </figcaption>
+          </figure>
+
+          <!-- Case 2: Slide 13 -->
+          <figure class="figure-card">
+            <div class="figure-media">
+              <img src="assets/img/slides/slide-rag-deadlock.png" width="510" height="758" loading="lazy" alt="Slide 13 Resource Allocation Graph with a deadlock after P3 requests R2">
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <figcaption>
+              <strong>Case B — Slide 13 (Cycle + All Instances Held ⇒ DEADLOCK):</strong><br>
+              Suppose <code>P3</code> now requests <code>R2</code> (<code>P3 → R2</code>). Both instances of <code>R2</code> are held (by <code>P1</code> and <code>P2</code>), <code>R1</code> is held, and <code>R3</code> is held. Two closed cycles form:<br>
+              • <code>P1 → R1 → P2 → R3 → P3 → R2 → P1</code><br>
+              • <code>P2 → R3 → P3 → R2 → P2</code><br>
+              <strong><code>P1, P2, P3</code> are deadlocked!</strong>
+            </figcaption>
+          </figure>
+
+          <!-- Case 3: Slide 14 -->
+          <figure class="figure-card">
+            <div class="figure-media">
+              <img src="assets/img/slides/slide-rag-cycle-no-deadlock.png" width="593" height="758" loading="lazy" alt="Slide 14 Resource Allocation Graph containing cycle P1 R1 P3 R2 P1 but no deadlock because P2 and P4 can release instances">
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <figcaption>
+              <strong>Case C — Slide 14 (Cycle Exists, But NO Deadlock!):</strong><br>
+              Cycle: <code>P1 → R1 → P3 → R2 → P1</code>.<br>
+              Why no deadlock? <code>R1</code> and <code>R2</code> have <strong>2 instances each</strong>. <code>P2</code> (holding <code>R1</code>) and <code>P4</code> (holding <code>R2</code>) have zero outgoing request edges! As soon as <code>P4</code> releases <code>R2</code> (or <code>P2</code> releases <code>R1</code>), <code>P3</code> (or <code>P1</code>) acquires it and <strong>breaks the cycle</strong>.
+            </figcaption>
+          </figure>
+        </div>
+
+        <h3>7.3 Basic Facts: Cycles vs. Deadlocks (Slide 15)</h3>
+        <div class="callout callout-def">
+          <div class="callout-title">Slide 15 — Exact Theorem Rules</div>
+          <ul>
+            <li>If the Resource-Allocation Graph contains <strong>no cycles</strong> <code>⇒</code> <strong>NO deadlock</strong> in the system.</li>
+            <li>If the graph <strong>contains a cycle</strong> <code>⇒</code>:
+              <ul>
+                <li>If <strong>only one instance</strong> per resource type exists, then <strong>DEADLOCK</strong> is guaranteed (a cycle is both necessary and sufficient).</li>
+                <li>If <strong>several instances</strong> per resource type exist, then there is only a <strong>POSSIBILITY of deadlock</strong> (a cycle is necessary, but not sufficient).</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="ar-note" lang="ar" dir="rtl">
+          <span class="ar-note-label">شرح بالعربي (سلايد ١٠–١٥ — خلاصة الـ RAG والدوائر):</span>
+          السهم اللي خارج من العملية للمستطيل (<bdi>Pi → Rj</bdi>) معناه "بتطلب ومستنية"، والسهم اللي خارج من النقطة جوه المستطيل للعملية (<bdi>Rj → Pi</bdi>) معناه "المورد في إيدها فعلاً".
+          <br>• لو الجراف <strong>مفهوش أي دائرة (<bdi>No Cycle</bdi>)</strong> ⇐ مستحيل يكون فيه <bdi>Deadlock</bdi>.
+          <br>• لو الجراف <strong>فيه دائرة (<bdi>Cycle</bdi>)</strong>: نبص على عدد النقط (النسخ) في كل مورد: لو كل مورد نسخة واحدة بس ⇐ <strong>أكيد <bdi>Deadlock</bdi></strong>. أما لو فيه موارد بأكتر من نسخة ⇐ <strong>احتمال</strong> يكون فيه <bdi>Deadlock</bdi> واحتمال لأ (زي سلايد ١٤ لما <bdi>P2</bdi> و<bdi>P4</bdi> مش مستنيين حاجة فبيخلصوا ويكسروا الحلقة).
+        </div>
+
+        <figure class="figure-card">
+          <div class="figure-media">
+            <img src="assets/img/diagrams/09-cycle-decision-flowchart.svg" width="860" height="280" loading="lazy" alt="Decision tree flowchart for Slide 15 Basic Facts relating cycles and resource instances to deadlock">
+            <span class="zoom-hint">Click to zoom</span>
+          </div>
+          <figcaption>Figure 7.2 — Decision flowchart for Slide 15: instantly determine whether any RAG is safe, deadlocked, or potentially deadlocked.</figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 8: Methods of Handling Deadlocks (Slide 16) -->
+      <section id="handling-methods" class="study-section">
+        <div class="section-meta">
+          <span class="slide-badge">Slide 16 • High-Level OS Strategies</span>
+        </div>
+        <h2>8. Methods of Handling Deadlocks</h2>
+        <p>
+          Slide 16 classifies deadlock handling into two active engineering approaches (plus the practical baseline of ignoring ultra-rare deadlocks in general-purpose systems):
+        </p>
+        <ol>
+          <li>
+            <strong>Ensure the system will NEVER enter a deadlock state</strong> using a proactive protocol:
+            <ul>
+              <li><strong>Deadlock Prevention:</strong> Designing the system's resource-request rules so that deadlocks cannot happen at all—by guaranteeing that <em>at least one</em> of the four necessary conditions can never hold.</li>
+              <li><strong>Deadlock Avoidance:</strong> Requiring advance information about maximum resource needs, then dynamically checking each request to ensure the system stays in a <strong>Safe State</strong>.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Allow the system to enter a deadlock state, detect it, and then recover:</strong> Provide an algorithm that examines system state to detect cycles and a recovery mechanism (preemption or process termination) to break them.
+          </li>
+        </ol>
+
+        <div class="ar-note" lang="ar" dir="rtl">
+          <span class="ar-note-label">شرح بالعربي (سلايد ١٦ — الفرق الجوهري بين Prevention و Avoidance):</span>
+          ناس كتير بتتلخبط بينهم في الامتحان:
+          <br>• <strong><bdi>Prevention</bdi> (المنع):</strong> قوانين صارمة ثابتة بنحطها في تصميم النظام عشان نكسر شرط من الشروط الأربعة قبل ما أي حاجة تشتغل (زي إنك تجبر الكل يطلب الموارد بترتيب تصاعدي).
+          <br>• <strong><bdi>Avoidance</bdi> (التجنب):</strong> النظام شغال عادي بس عارف أقصى احتياج (<bdi>Max</bdi>) لكل عملية مسبقاً، وكل ما عملية تطلب مورد، النظام يحسب الأول: "لو اديتهولها هفضل في الأمان (<bdi>Safe State</bdi>)؟" لو آه يديهولها، لو لأ يخلّيها تستنى.
+        </div>
+
+        <figure class="figure-card">
+          <div class="figure-media">
+            <img src="assets/img/diagrams/10-handling-methods-tree.svg" width="880" height="290" loading="lazy" alt="Hierarchy tree of Methods of Handling Deadlocks: Prevention, Avoidance, and Detection plus Recovery">
+            <span class="zoom-hint">Click to zoom</span>
+          </div>
+          <figcaption>Figure 8.1 — Slide 16 taxonomy of OS deadlock strategies.</figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 9: Deadlock Prevention (Slide 17) -->
+      <section id="prevention" class="study-section">
+        <div class="section-meta">
+          <span class="slide-badge">Slide 17 • Breaking the 4 Necessary Conditions</span>
+        </div>
+        <h2>9. Deadlock Prevention</h2>
+        <p>
+          Because all four Coffman conditions are <em>necessary</em> for a deadlock, <strong>Deadlock Prevention</strong> eliminates deadlocks completely by invalidating (breaking) at least one condition across the entire system:
+        </p>
+
+        <div class="table-wrap">
+          <table class="data-table" aria-label="Deadlock Prevention methods for breaking each of the four necessary conditions">
+            <thead>
+              <tr>
+                <th>Deadlock Condition</th>
+                <th>How to Break It (Slide 17 Rule)</th>
+                <th>Practical Details &amp; Limitations</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Mutual Exclusion</strong></td>
+                <td>If possible, make resources <strong>sharable</strong> (e.g., simultaneous read-only file access).</td>
+                <td>Cannot be broken in general—many resources (such as printers or mutex locks) are intrinsically non-sharable.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Hold and Wait</strong></td>
+                <td>Ensure a process requests a resource <strong>only when it holds NO other resources</strong>.</td>
+                <td>Either request all needed resources upfront before execution starts, or release all held resources before requesting new ones. Suffers from low resource utilization &amp; possible starvation.</td>
+              </tr>
+              <tr>
+                <td><strong>3. No Preemption</strong></td>
+                <td>Allow the OS to <strong>take resources back</strong> from a waiting process if needed.</td>
+                <td>If <code>Pi</code> holds resources and requests another that cannot be allocated immediately, all held resources are preempted; <code>Pi</code> restarts only when it can regain old + new resources. Practical only for savable state (CPU, memory).</td>
+              </tr>
+              <tr>
+                <td><strong>4. Circular Wait</strong></td>
+                <td>Impose a <strong>strict total ordering</strong> on all resource types (<code>R1 &lt; R2 &lt; … &lt; Rm</code>) and force processes to request in increasing order.</td>
+                <td>Most widely used prevention technique! Assigning unique integer IDs <code>F(Ri)</code> and requiring <code>F(Rj) &gt; F(Ri)</code> makes a closed waiting loop mathematically impossible.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ar-note" lang="ar" dir="rtl">
+          <span class="ar-note-label">شرح بالعربي (سلايد ١٧ — إزاي نكسر كل شرط؟):</span>
+          ١. <strong>كسر <bdi>Mutual Exclusion</bdi>:</strong> نخلي المورد مشترك (زي ملف للقراءة فقط)، بس ده مستحيل في الطابعات.<br>
+          ٢. <strong>كسر <bdi>Hold and Wait</bdi>:</strong> العملية متطلبش أي مورد غير وإيدها فاضية تماماً (يا تطلب كل حاجتها أول ما تبدأ، يا تسيب اللي معاها الأول). عيبه إهدار الموارد واحتمال المجاعة.<br>
+          ٣. <strong>كسر <bdi>No Preemption</bdi>:</strong> لو العملية طلبت مورد مش متاح، النظام يسحب منها الموارد اللي معاها لحد ما كله يتوفر.<br>
+          ٤. <strong>كسر <bdi>Circular Wait</bdi> (الأهم عملياً):</strong> ندي لكل مورد رقم ترتيبي (<bdi>A=1, B=5, C=12</bdi>) ونجبر أي عملية تطلب بالترتيب التصاعدي بس — فمستحيل عملية معاها ١٢ ترجع تطلب ١، وبكده مستحيل تتقفل دايرة!
+        </div>
+
+        <figure class="figure-card">
+          <div class="figure-media">
+            <img src="assets/img/diagrams/11-prevention-four-breakers.svg" width="880" height="310" loading="lazy" alt="Summary chart of how each of the 4 deadlock conditions is broken in Deadlock Prevention">
+            <span class="zoom-hint">Click to zoom</span>
+          </div>
+          <figcaption>Figure 9.1 — Visual comparison of the four Deadlock Prevention mechanisms and their real-world trade-offs.</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <div class="figure-media">
+            <img src="assets/img/diagrams/12-resource-ordering-proof.svg" width="840" height="230" loading="lazy" alt="Diagram showing F(Tape)=1 to F(Disk)=5 to F(Printer)=12 and blocking backward request from 12 to 1">
+            <span class="zoom-hint">Click to zoom</span>
+          </div>
+          <figcaption>Figure 9.2 — Why strict ascending resource enumeration <code>F(Ri) &lt; F(Rj)</code> prevents Circular Wait.</figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 10: Deadlock Avoidance & Safe State (Slides 18-21) -->
+      <section id="avoidance-safe" class="study-section">
+        <div class="section-meta">
+          <span class="slide-badge">Slides 18 – 21 • Avoidance, Safe State &amp; Algorithm Selection</span>
+        </div>
+        <h2>10. Deadlock Avoidance &amp; Safe State</h2>
+        <p>
+          Preventing deadlocks by breaking Hold-and-Wait or No-Preemption often hurts device utilization and throughput. <strong>Deadlock Avoidance</strong> keeps utilization higher by using <strong>a priori (advance) information</strong> about how each process will request resources:
+        </p>
+        <ul>
+          <li><strong>Maximum Claim Rule (Slide 18):</strong> Each process declares upfront the <strong>maximum number of resources of each type</strong> that it may ever need during its lifetime.</li>
+          <li><strong>System State Definition:</strong> Defined at any instant by (1) the number of <strong>available</strong> resources, (2) the number of <strong>allocated</strong> resources, and (3) the <strong>maximum demands</strong> of the processes.</li>
+          <li><strong>Dynamic Gatekeeper Decision:</strong> Whenever a process requests an available resource, the avoidance algorithm checks whether granting it immediately leaves the system in a <strong>Safe State</strong>. If <strong>yes</strong>, grant the resource; if <strong>no</strong>, the process <strong>must wait</strong> even though the resource is currently free!</li>
+        </ul>
+
+        <h3>10.1 Safe State &amp; Safety Condition (Slide 19)</h3>
+        <div class="callout callout-safe">
+          <div class="callout-title">Safety Condition (Slide 19)</div>
+          <p>
+            A system state is <strong>safe</strong> if there exists an ordering (a <strong>safe sequence</strong>) <code>&lt;P1, P2, …, Pn&gt;</code> of <em>all</em> processes in the system such that for every process <code>Pi</code>, the remaining resources that <code>Pi</code> can still request (<code>Need_i</code>) can be satisfied by:
+          </p>
+          <p style="font-family:var(--font-mono);font-weight:700;margin-top:0.5rem;">
+            Currently Available Resources + Resources currently held by all Pj (where j &lt; i)
+          </p>
+        </div>
+
+        <p>
+          <strong>Why does this condition guarantee zero deadlocks?</strong>
+        </p>
+        <ol>
+          <li><code>P1</code>'s remaining <code>Need</code> can be satisfied immediately using currently <code>Available</code> resources, so <code>P1</code> is guaranteed to finish and release everything it holds.</li>
+          <li>Once <code>P1</code> releases its resources, the expanded pool satisfies <code>P2</code>'s remaining <code>Need</code>; if <code>P2</code> requests earlier, it simply waits until <code>P1</code> finishes.</li>
+          <li>Continuing down the sequence, every process <code>Pi</code> finishes after <code>P1 … Pi−1</code> release their resources—nobody ever deadlocks!</li>
+        </ol>
+
+        <h3>10.2 Basic Facts &amp; Choosing the Right Avoidance Algorithm (Slides 20–21)</h3>
+        <ul>
+          <li>If a system is in a <strong>safe state</strong> <code>⇒</code> <strong>no deadlocks</strong>.</li>
+          <li>If a system is in an <strong>unsafe state</strong> <code>⇒</code> <strong>possibility of deadlock</strong> (an unsafe state is <em>not</em> automatically deadlocked yet—if processes voluntarily finish early without requesting their full declared Max, deadlock might not occur, but the OS can no longer guarantee preventing it).</li>
+          <li><strong>Avoidance</strong> <code>⇒</code> ensure that the system will <strong>never enter an unsafe state</strong>.</li>
+          <li><strong>Which Avoidance Algorithm to use (Slide 21):</strong>
+            <ul>
+              <li><strong>Single instance</strong> of each resource type <code>⇒</code> Use the <strong>Resource-Allocation Graph (RAG) Algorithm</strong>.</li>
+              <li><strong>Multiple instances</strong> of a resource type <code>⇒</code> Use the <strong>Banker's Algorithm</strong>.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="ar-note" lang="ar" dir="rtl">
+          <span class="ar-note-label">شرح بالعربي (سلايد ١٨–٢١ — يعني إيه Safe State؟):</span>
+          النظام بيكون <strong>آمن (<bdi>Safe</bdi>)</strong> لو لقينا <strong>ترتيب واحد على الأقل (<bdi>Safe Sequence</bdi>)</strong> نقدر نمشّي بيه العمليات كلها ورا بعض لحد ما يخلصوا: أول عملية في الترتيب تكفيها الموارد الفاضية حالياً (<bdi>Available</bdi>) فتخلص وترجّع اللي كان معاها، فالحصيلة تكفي العملية التانية، وهكذا لحد آخر عملية!
+          <br><strong>ملحوظة امتحانات مهمة جداً:</strong> كلمة <bdi>Unsafe</bdi> مش معناها إن حصل <bdi>Deadlock</bdi> خلاص! معناها إننا دخلنا منطقة خطر ومش ضامنين نمنع الـ <bdi>Deadlock</bdi> لو العمليات طلبت أقصى احتياج ليها؛ وعشان كده الـ <bdi>Avoidance</bdi> بيمنع النظام أصلاً يدخل الـ <bdi>Unsafe State</bdi>.
+        </div>
+
+        <div class="visual-grid">
+          <figure class="figure-card">
+            <div class="figure-media">
+              <img src="assets/img/diagrams/13-safe-unsafe-state-space.svg" width="840" height="300" loading="lazy" alt="State space diagram showing Safe region at bottom, Unsafe region at top, and Deadlock as a smaller box inside Unsafe">
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <figcaption>Figure 10.1 — Enhanced State Space Diagram: Deadlock is a strict subset of Unsafe states.</figcaption>
+          </figure>
+
+          <figure class="figure-card">
+            <div class="figure-media">
+              <img src="assets/img/slides/slide-safe-unsafe-deadlock.png" width="758" height="758" loading="lazy" alt="Original Slide 20 diagram partitioning state space into safe, unsafe, and deadlock subset">
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <figcaption>Figure 10.2 — Original Slide 20 figure from the lecture slides.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- SECTION 11: Resource-Allocation Graph Avoidance Scheme (Slides 22-25) -->
+      <section id="rag-avoidance" class="study-section">
+        <div class="section-meta">
+          <span class="slide-badge">Slides 22 – 25 • Single-Instance Avoidance via Claim Edges</span>
+        </div>
+        <h2>11. Resource-Allocation Graph Algorithm (Single Instance)</h2>
+        <p>
+          When every resource type has <strong>at most 1 instance</strong>, we don't need full matrix arithmetic. Instead, Slides 22–25 augment the Resource-Allocation Graph with a third edge type called a <strong>Claim Edge</strong>:
+        </p>
+        <ul>
+          <li><strong>Claim Edge (<code>Pi ⇢ Rj</code>, dashed line):</strong> Indicates that process <code>Pi</code> <em>may</em> request resource <code>Rj</code> at some point in the future. All claim edges for <code>Pi</code> must already appear in the graph before <code>Pi</code> begins executing.</li>
+          <li><strong>Claim → Request:</strong> When <code>Pi</code> actually requests <code>Rj</code>, the dashed claim edge converts into a solid <strong>request edge</strong> (<code>Pi → Rj</code>).</li>
+          <li><strong>Request → Assignment:</strong> When <code>Rj</code> is allocated to <code>Pi</code>, the request edge reverses into a solid <strong>assignment edge</strong> (<code>Rj → Pi</code>).</li>
+          <li><strong>Release → Claim:</strong> When <code>Pi</code> releases <code>Rj</code>, the assignment edge reconverts back into a dashed <strong>claim edge</strong> (<code>Pi ⇢ Rj</code>) in case <code>Pi</code> needs it again later.</li>
+        </ul>
+
+        <div class="callout callout-def">
+          <div class="callout-title">RAG Avoidance Grant Rule (Slide 24)</div>
+          <p>
+            Suppose process <code>Pi</code> requests resource <code>Rj</code>. The request can be granted <strong>ONLY IF</strong> converting the request edge <code>Pi → Rj</code> into an assignment edge <code>Rj → Pi</code> <strong>does NOT result in the formation of a cycle</strong> in the resource-allocation graph (counting <em>both</em> solid edges and dashed claim edges!).
+          </p>
+        </div>
+
+        <figure class="figure-card">
+          <div class="figure-media">
+            <img src="assets/img/diagrams/14-rag-claim-edge-transitions.svg" width="880" height="250" loading="lazy" alt="Three-step transition diagram: Dashed claim edge Pi to Rj becomes solid request edge Pi to Rj then solid assignment edge Rj to Pi">
+            <span class="zoom-hint">Click to zoom</span>
+          </div>
+          <figcaption>Figure 11.1 — Lifecycle of a Claim Edge in single-instance Deadlock Avoidance.</figcaption>
+        </figure>
+
+        <h3>11.1 Walkthrough: Detecting an Unsafe Allocation (Slides 23 &amp; 25)</h3>
+        <div class="visual-grid">
+          <figure class="figure-card">
+            <div class="figure-media">
+              <img src="assets/img/slides/slide-rag-claim-edges.png" width="746" height="758" loading="lazy" alt="Original Slide 23 RAG showing P1 holding R1, P2 requesting R1, and both P1 and P2 having dashed claim edges to R2">
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <figcaption>
+              <strong>Step A — Slide 23 (Safe Initial State):</strong><br>
+              <code>P1</code> holds <code>R1</code> (<code>R1 → P1</code>), <code>P2</code> requests <code>R1</code> (<code>P2 → R1</code>), and both <code>P1</code> and <code>P2</code> have dashed claim edges toward currently free resource <code>R2</code>. No cycle exists yet.
+            </figcaption>
+          </figure>
+
+          <figure class="figure-card">
+            <div class="figure-media">
+              <img src="assets/img/slides/slide-rag-unsafe-state.png" width="746" height="758" loading="lazy" alt="Original Slide 25 RAG showing unsafe cycle formed if R2 is assigned to P2 while P1 still has a dashed claim edge to R2">
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <figcaption>
+              <strong>Step B — Slide 25 (Why Allocating <code>R2 → P2</code> Is UNSAFE):</strong><br>
+              Suppose <code>P2</code> requests <code>R2</code>. Although <code>R2</code> is free, assigning <code>R2 → P2</code> creates the cycle <code>P1 ⇢ R2 → P2 → R1 → P1</code>! If <code>P1</code> then requests <code>R2</code>, both deadlock. Therefore <code>P2</code> must wait!
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="ar-note" lang="ar" dir="rtl">
+          <span class="ar-note-label">شرح بالعربي (سلايد ٢٢–٢٥ — السهم المنقّط Claim Edge):</span>
+          لما يكون كل مورد منه نسخة واحدة بس، بنرسم سهم منقّط (<bdi>Pi ⇢ Rj</bdi>) معناه "العملية دي جايز تطلب المورد ده في المستقبل". في سلايد ٢٥، رغم إن <bdi>R2</bdi> فاضي دلوقتي لما <bdi>P2</bdi> طلبته، لو اديناه لـ <bdi>P2</bdi> هيتقفل مسار دائري مع السهم المنقّط بتاع <bdi>P1</bdi> (<bdi>P1 ⇢ R2 → P2 → R1 → P1</bdi>)! فلو <bdi>P1</bdi> طلبت <bdi>R2</bdi> بعدها بلحظة هيقعوا في <bdi>Deadlock</bdi> فوراً — عشان كده الخوارزمية بترفض تديه لـ <bdi>P2</bdi> وتخلّيها تستنى!
+        </div>
+      </section>
+
+      <!-- SECTION 12: Banker's Algorithm Theory & Data Structures (Slides 26-28) -->
+      <section id="bankers-theory" class="study-section">
+        <div class="section-meta">
+          <span class="slide-badge">Slides 26 – 28 • Banker's Algorithm &amp; Safety Algorithm</span>
+        </div>
+        <h2>12. Banker's Algorithm (Multiple Instances)</h2>
+        <p>
+          When resource types have <strong>multiple instances</strong>, a cycle in a graph is no longer sufficient to judge safety, so we use Dijkstra's <strong>Banker's Algorithm</strong> (named because a bank never allocates cash in a way that prevents it from satisfying all customers' credit lines).
+        </p>
+        <ul>
+          <li>Every process must <strong>a priori claim maximum use</strong> of each resource type upon entering the system.</li>
+          <li><strong>Basic Idea when <code>Pi</code> requests resource(s) (Slide 26):</strong>
+            <ol>
+              <li>Verify that the requested resources do not exceed <code>Pi</code>'s declared remaining <code>Need</code>, and check whether they are currently <code>Available</code> (if not available, <code>Pi</code> waits).</li>
+              <li><strong>Pretend to allocate</strong> the requested resources to <code>Pi</code> by tentatively modifying the state matrices.</li>
+              <li>Run the <strong>Safety Algorithm</strong> to check whether the resulting pretend state has at least one safe execution sequence.</li>
+              <li>If the state is <strong>safe</strong>, actually assign the resources to <code>Pi</code>; if <strong>unsafe</strong>, <code>Pi</code> must wait and the old state is restored.</li>
+            </ol>
+          </li>
+        </ul>
+
+        <h3>12.1 Four Data Structures (Slide 27)</h3>
+        <p>
+          Let <code>n</code> = number of processes (<code>P0 … Pn−1</code>) and <code>m</code> = number of resource types (<code>R1 … Rm</code>):
+        </p>
+        <ul>
+          <li><code>Available</code> — vector of length <code>m</code>. If <code>Available[j] = k</code>, there are <code>k</code> free instances of resource type <code>Rj</code> currently available.</li>
+          <li><code>Max</code> — <code>n × m</code> matrix. If <code>Max[i, j] = k</code>, process <code>Pi</code> may request at most <code>k</code> instances of resource type <code>Rj</code>.</li>
+          <li><code>Allocation</code> — <code>n × m</code> matrix. If <code>Allocation[i, j] = k</code>, process <code>Pi</code> is currently allocated <code>k</code> instances of <code>Rj</code>.</li>
+          <li><code>Need</code> — <code>n × m</code> matrix. If <code>Need[i, j] = k</code>, process <code>Pi</code> may need <code>k</code> more instances of <code>Rj</code> to complete its task.</li>
+        </ul>
+
+        <div class="formula-box">
+          <span class="hl-orange">Need[i, j]</span> = <span class="hl-indigo">Max[i, j]</span> − <span class="hl-green">Allocation[i, j]</span>
+          <br>
+          <span class="hl-green">Available[j]</span> = Total[j] − ∑<sub>i=0..n−1</sub> Allocation[i, j]
+        </div>
+
+        <figure class="figure-card">
+          <div class="figure-media">
+            <img src="assets/img/diagrams/15-bankers-matrices-anatomy.svg" width="880" height="270" loading="lazy" alt="Visual anatomy of Available vector, Max matrix, Allocation matrix, and Need = Max minus Allocation">
+            <span class="zoom-hint">Click to zoom</span>
+          </div>
+          <figcaption>Figure 12.1 — How the four data structures of Banker's Algorithm connect mathematically.</figcaption>
+        </figure>
+
+        <h3>12.2 Safety Algorithm — Exact 4-Step Procedure (Slide 28)</h3>
+        <div class="formula-box">
+1. Let <span class="hl-green">Work</span> (length m) and <span class="hl-indigo">Finish</span> (length n) be vectors. Initialize:<br>
+   &nbsp;&nbsp;&nbsp;<span class="hl-green">Work = Available</span><br>
+   &nbsp;&nbsp;&nbsp;<span class="hl-indigo">Finish[i] = false</span> &nbsp;for i = 0, 1, …, n − 1.<br><br>
+2. Find an index <strong>i</strong> such that BOTH:<br>
+   &nbsp;&nbsp;&nbsp;(a) <span class="hl-indigo">Finish[i] == false</span><br>
+   &nbsp;&nbsp;&nbsp;(b) <span class="hl-orange">Need<sub>i</sub> ≤ Work</span> &nbsp;(meaning Need[i, j] ≤ Work[j] for every resource j)<br>
+   &nbsp;&nbsp;&nbsp;If no such i exists, go to Step 4.<br><br>
+3. Simulate P<sub>i</sub> finishing and returning its held resources:<br>
+   &nbsp;&nbsp;&nbsp;<span class="hl-green">Work = Work + Allocation<sub>i</sub></span><br>
+   &nbsp;&nbsp;&nbsp;<span class="hl-indigo">Finish[i] = true</span><br>
+   &nbsp;&nbsp;&nbsp;Go back to Step 2.<br><br>
+4. If <span class="hl-indigo">Finish[i] == true</span> for ALL i, then the system is in a <span class="hl-green">SAFE STATE</span>.
+        </div>
+
+        <div class="ar-note" lang="ar" dir="rtl">
+          <span class="ar-note-label">شرح بالعربي (سلايد ٢٦–٢٨ — أهم تركاية في المعادلات!):</span>
+          خلّي بالك من أشهر غلطة في الامتحان:
+          <br>١. أول خطوة دايماً تحسب مصفوفة المتبقي: <strong><bdi>Need = Max − Allocation</bdi></strong>.
+          <br>٢. لما تلاقي عملية شرطها متحقق (<strong><bdi>Need ≤ Work</bdi></strong>)، العملية دي بتاخد اللي ناقصها وتخلّص شغلها وترجّع كل اللي كان في إيدها للنظام، فعشان كده في الخطوة التالتة بنجمع <strong><bdi>Work = Work + Allocation</bdi></strong> (مش <bdi>+ Need</bdi> ومش <bdi>+ Max</bdi>!). وفي آخر خطوة خالص لازم تلاقي الـ <bdi>Work</bdi> بيساوي إجمالي موارد النظام الكلية (<bdi>Total</bdi>) عشان تطمّن إن حلك صح ١٠٠٪!
+        </div>
+
+        <figure class="figure-card">
+          <div class="figure-media">
+            <img src="assets/img/diagrams/16-safety-algorithm-flowchart.svg" width="900" height="295" loading="lazy" alt="Safety Algorithm 4-step flowchart and Slide 30 Work vector trace from [3,3,2] to [10,5,7]">
+            <span class="zoom-hint">Click to zoom</span>
+          </div>
+          <figcaption>Figure 12.2 — Safety Algorithm steps paired with the Slide 30 <code>Work</code> accumulation timeline.</figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 13: Worked Example & Live Simulator (Slides 29-30) -->
+      <section id="bankers-example" class="study-section">
+        <div class="section-meta">
+          <span class="slide-badge">Slides 29 – 30 • Worked Example + Live Simulator</span>
+        </div>
+        <h2>13. Worked Example of Banker's Algorithm &amp; Interactive Simulator</h2>
+        <p>
+          Slides 29 and 30 trace a system with <strong>5 processes</strong> (<code>P0</code> through <code>P4</code>) and <strong>3 resource types</strong>:
+        </p>
+        <ul>
+          <li>Resource <code>A</code>: <strong>10 instances</strong> total (Allocated sum = <code>0+2+3+2+0 = 7</code> ⇒ Free = <code>3</code>)</li>
+          <li>Resource <code>B</code>: <strong>5 instances</strong> total (Allocated sum = <code>1+0+0+1+0 = 2</code> ⇒ Free = <code>3</code>)</li>
+          <li>Resource <code>C</code>: <strong>7 instances</strong> total (Allocated sum = <code>0+0+2+1+2 = 5</code> ⇒ Free = <code>2</code>)</li>
+          <li>Initial <code>Available</code> at snapshot <code>T0</code> = <strong><code>[3, 3, 2]</code></strong>.</li>
+        </ul>
+
+        <h3>13.1 Complete Snapshot Table at Time <code>T0</code> (Slides 29–30)</h3>
+        <div class="table-wrap">
+          <table class="data-table num-table" aria-label="Bankers Algorithm Snapshot at Time T0">
+            <thead>
+              <tr>
+                <th>Process</th>
+                <th>Allocation (A B C)</th>
+                <th>Max (A B C)</th>
+                <th>Need = Max − Alloc (A B C)</th>
+                <th>Initial Available (A B C)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>P0</strong></td><td>0 &nbsp; 1 &nbsp; 0</td><td>7 &nbsp; 5 &nbsp; 3</td><td><strong>7 &nbsp; 4 &nbsp; 3</strong></td><td rowspan="5"><strong>3 &nbsp; 3 &nbsp; 2</strong></td></tr>
+              <tr><td><strong>P1</strong></td><td>2 &nbsp; 0 &nbsp; 0</td><td>3 &nbsp; 2 &nbsp; 2</td><td><strong>1 &nbsp; 2 &nbsp; 2</strong></td></tr>
+              <tr><td><strong>P2</strong></td><td>3 &nbsp; 0 &nbsp; 2</td><td>9 &nbsp; 0 &nbsp; 2</td><td><strong>6 &nbsp; 0 &nbsp; 0</strong></td></tr>
+              <tr><td><strong>P3</strong></td><td>2 &nbsp; 1 &nbsp; 1</td><td>2 &nbsp; 2 &nbsp; 2</td><td><strong>0 &nbsp; 1 &nbsp; 1</strong></td></tr>
+              <tr><td><strong>P4</strong></td><td>0 &nbsp; 0 &nbsp; 2</td><td>4 &nbsp; 3 &nbsp; 3</td><td><strong>4 &nbsp; 3 &nbsp; 1</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>13.2 Step-by-Step Hand Trace Explaining <code>&lt;P1, P3, P4, P0, P2&gt;</code></h3>
+        <ol>
+          <li>Start with <code>Work = Available = [3, 3, 2]</code> and <code>Finish = [F, F, F, F, F]</code>.</li>
+          <li>Check <strong>P0</strong>: <code>Need_0 = [7, 4, 3] ≤ [3, 3, 2]</code>? <strong>False</strong> (<code>7 &gt; 3</code>). <code>P0</code> must wait.</li>
+          <li>Check <strong>P1</strong>: <code>Need_1 = [1, 2, 2] ≤ [3, 3, 2]</code>? <strong>True!</strong> <code>P1</code> runs &amp; releases <code>Allocation_1 = [2, 0, 0]</code> ⇒ <code>Work = [3,3,2] + [2,0,0] = <strong>[5, 3, 2]</strong></code>. Sequence: <code>&lt;P1&gt;</code>.</li>
+          <li>Check <strong>P2</strong>: <code>Need_2 = [6, 0, 0] ≤ [5, 3, 2]</code>? <strong>False</strong> (<code>6 &gt; 5</code>). <code>P2</code> waits.</li>
+          <li>Check <strong>P3</strong>: <code>Need_3 = [0, 1, 1] ≤ [5, 3, 2]</code>? <strong>True!</strong> <code>P3</code> runs &amp; releases <code>[2, 1, 1]</code> ⇒ <code>Work = [5,3,2] + [2,1,1] = <strong>[7, 4, 3]</strong></code>. Sequence: <code>&lt;P1, P3&gt;</code>.</li>
+          <li>Check <strong>P4</strong>: <code>Need_4 = [4, 3, 1] ≤ [7, 4, 3]</code>? <strong>True!</strong> <code>P4</code> runs &amp; releases <code>[0, 0, 2]</code> ⇒ <code>Work = [7,4,3] + [0,0,2] = <strong>[7, 4, 5]</strong></code>. Sequence: <code>&lt;P1, P3, P4&gt;</code>.</li>
+          <li>Wrap around to <strong>P0</strong>: <code>Need_0 = [7, 4, 3] ≤ [7, 4, 5]</code>? <strong>True!</strong> <code>P0</code> runs &amp; releases <code>[0, 1, 0]</code> ⇒ <code>Work = [7,4,5] + [0,1,0] = <strong>[7, 5, 5]</strong></code>. Sequence: <code>&lt;P1, P3, P4, P0&gt;</code>.</li>
+          <li>Check remaining <strong>P2</strong>: <code>Need_2 = [6, 0, 0] ≤ [7, 5, 5]</code>? <strong>True!</strong> <code>P2</code> runs &amp; releases <code>[3, 0, 2]</code> ⇒ <code>Work = [7,5,5] + [3,0,2] = <strong>[10, 5, 7]</strong></code> (matches Total!).</li>
+          <li>All <code>Finish[i] == true</code> ⇒ <strong>System is in a SAFE STATE</strong> with safe sequence <strong><code>&lt;P1, P3, P4, P0, P2&gt;</code></strong>!</li>
+        </ol>
+
+        <!-- LIVE INTERACTIVE SIMULATOR -->
+        <div class="simulator-panel" aria-labelledby="sim-heading">
+          <div class="sim-toolbar">
+            <h3 id="sim-heading" style="margin:0;">Interactive Banker's Algorithm Simulator</h3>
+            <div class="sim-btn-group">
+              <button type="button" id="sim-prev" class="btn">← Step Back</button>
+              <button type="button" id="sim-next" class="btn btn-primary">Step Forward →</button>
+              <button type="button" id="sim-auto" class="btn">Auto-Play</button>
+              <button type="button" id="sim-reset" class="btn">Reset T0</button>
+            </div>
+          </div>
+
+          <div id="sim-status-banner" class="sim-status-banner" role="status" aria-live="polite">
+            Initializing Banker's Algorithm snapshot T0...
+          </div>
+
+          <div class="table-wrap" style="background:var(--bg-surface);margin-bottom:0;">
+            <table class="data-table num-table" aria-label="Interactive Banker's Algorithm state table">
+              <thead>
+                <tr>
+                  <th>Process</th>
+                  <th>Allocation [A, B, C]</th>
+                  <th>Max [A, B, C]</th>
+                  <th>Need [A, B, C]</th>
+                  <th>Finish[i]</th>
+                </tr>
+              </thead>
+              <tbody id="sim-table-body">
+                <!-- Populated dynamically by main.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Resource-Request Tester -->
+          <div class="request-tester">
+            <h4 style="margin:0 0 0.25rem;">Test a Dynamic Resource Request (Slide 26 Pretend-Allocation Check)</h4>
+            <p style="margin:0;font-size:0.9rem;">
+              Try requesting resources for any process—the simulator checks <code>Request ≤ Need</code>, <code>Request ≤ Available</code>, pretends to allocate, and runs the Safety Algorithm!
+            </p>
+
+            <form id="req-test-form" class="req-form-row">
+              <div class="field-group">
+                <label for="req-proc">Process</label>
+                <select id="req-proc">
+                  <option value="0">P0</option>
+                  <option value="1" selected>P1</option>
+                  <option value="2">P2</option>
+                  <option value="3">P3</option>
+                  <option value="4">P4</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="req-a">Req A</label>
+                <input type="number" id="req-a" min="0" max="10" value="1" required>
+              </div>
+              <div class="field-group">
+                <label for="req-b">Req B</label>
+                <input type="number" id="req-b" min="0" max="10" value="0" required>
+              </div>
+              <div class="field-group">
+                <label for="req-c">Req C</label>
+                <input type="number" id="req-c" min="0" max="10" value="2" required>
+              </div>
+              <button type="submit" class="btn btn-primary">Evaluate Request</button>
+            </form>
+
+            <div class="preset-pills">
+              <button type="button" class="btn" data-preset-req="1,1,0,2">Preset: P1 requests [1, 0, 2] (Safe ✓)</button>
+              <button type="button" class="btn" data-preset-req="0,3,3,2">Preset: P0 requests [3, 3, 2] (Unsafe ✕)</button>
+              <button type="button" class="btn" data-preset-req="4,3,3,0">Preset: P4 requests [3, 3, 0] (Exceeds Available ✕)</button>
+            </div>
+
+            <div id="req-result-output" hidden style="margin-top:1rem;"></div>
+          </div>
+        </div>
+
+        <details class="personal-note-details">
+          <summary>+ Add / Edit My Personal Study Notes for §13</summary>
+          <textarea class="personal-note-area" data-note-id="sec13" aria-label="Personal study notes for Section 13 Bankers Algorithm Worked Example" placeholder="Jot down your own notes on the Banker's trace..."></textarea>
+        </details>
+      </section>
+
+      <!-- SECTION 14: Detection & Recovery (Completing Slide 2 & Slide 16 Objective) -->
+      <section id="detection-recovery" class="study-section">
+        <div class="section-meta">
+          <span class="slide-badge">Slides 2, 4 &amp; 16 • Objective 4 Overview</span>
+        </div>
+        <h2>14. Allowing Deadlock: Detection &amp; Recovery Overview</h2>
+        <p>
+          Slides 2 and 16 introduce the second major branch of deadlock handling—used when a system neither prevents nor avoids deadlocks upfront (for example, database transaction engines):
+        </p>
+        <div class="cards-grid-2">
+          <div class="mini-card">
+            <h3>1. Deadlock Detection</h3>
+            <p>
+              The OS periodically runs a detection algorithm: a <strong>Wait-For Graph</strong> cycle search when resources have single instances, or a matrix algorithm (similar to Safety, checking current <code>Request</code> instead of <code>Need</code>) for multiple instances.
+            </p>
+          </div>
+          <div class="mini-card">
+            <h3>2. Recovery from Deadlock</h3>
+            <p>
+              Once detected, the system breaks the cycle either via <strong>Process Termination</strong> (aborting all deadlocked processes, or aborting one victim at a time) or <strong>Resource Preemption &amp; Rollback</strong> (just like backing up a car on the bridge in Slide 4, guarding against starvation by counting rollbacks).
+            </p>
+          </div>
+        </div>
+
+        <div class="ar-note" lang="ar" dir="rtl">
+          <span class="ar-note-label">شرح بالعربي (الاكتشاف والتعافي):</span>
+          لو النظام مقفلش الباب بـ <bdi>Prevention</bdi> ولا <bdi>Avoidance</bdi>، بيسيب العمليات تشتغل بحرية وكل فترة يفعّل خوارزمية <strong><bdi>Detection</bdi></strong> تدور على أي حلقة مقفولة، ولو لقت <bdi>Deadlock</bdi> بتعمل <strong><bdi>Recovery</bdi></strong> بطريقتين: يا تقفل عملية أو أكتر (<bdi>Abort</bdi>)، يا تسحب مورد وترجّع العملية لنقطة سابقة (<bdi>Preempt &amp; Rollback</bdi> زي مثال الكوبري بالظبط).
+        </div>
+      </section>
+
+      <!-- SECTION 15: Equations & Key-Terms Glossary -->
+      <section id="glossary" class="study-section">
+        <div class="section-meta">
+          <span class="slide-badge">Quick Revision • All Formulas &amp; Definitions</span>
+        </div>
+        <h2>15. Master Summary of Equations, Rules &amp; Glossary</h2>
+
+        <div class="table-wrap">
+          <table class="data-table" aria-label="Deadlock Prevention methods for breaking each of the four necessary conditions">
+            <thead>
+              <tr>
+                <th>Concept / Formula</th>
+                <th>Exact Lecture Definition / Rule</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Deadlock</strong></td>
+                <td>A set of blocked processes each holding a resource and waiting to acquire a resource held by another process in the set.</td>
+              </tr>
+              <tr>
+                <td><strong>4 Necessary Conditions</strong></td>
+                <td><code>Mutual Exclusion</code> ∧ <code>Hold and Wait</code> ∧ <code>No Preemption</code> ∧ <code>Circular Wait</code> (must hold simultaneously).</td>
+              </tr>
+              <tr>
+                <td><strong>RAG Edges</strong></td>
+                <td>Request: <code>Pi → Rj</code> | Assignment: <code>Rj → Pi</code> | Claim (avoidance): <code>Pi ⇢ Rj</code> (dashed).</td>
+              </tr>
+              <tr>
+                <td><strong>Cycle Theorem</strong></td>
+                <td>No cycle ⇒ No deadlock. Cycle + 1 instance per type ⇒ Deadlock. Cycle + multiple instances ⇒ Possibility of deadlock.</td>
+              </tr>
+              <tr>
+                <td><strong>Need Matrix Formula</strong></td>
+                <td><code>Need[i, j] = Max[i, j] − Allocation[i, j]</code></td>
+              </tr>
+              <tr>
+                <td><strong>Safety Step</strong></td>
+                <td>Find <code>Finish[i] == false</code> and <code>Need_i ≤ Work</code>; then <code>Work = Work + Allocation_i</code> and <code>Finish[i] = true</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="visual-grid">
+          <figure class="figure-card">
+            <div class="figure-media">
+              <img src="assets/img/slides/slide-dino-cover-2.jpg" width="1200" height="740" loading="lazy" alt="Silberschatz 9th Edition chapter banner dinosaur illustration">
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <figcaption>Figure 15.1 — Silberschatz 9th Edition slide master illustration (Stegosaurus/Spinosaurus series).</figcaption>
+          </figure>
+
+          <figure class="figure-card">
+            <div class="figure-media">
+              <img src="assets/img/slides/slide-dino-cover-3.jpg" width="1200" height="927" loading="lazy" alt="Silberschatz 9th Edition Carnotaurus dinosaur illustration">
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <figcaption>Figure 15.2 — Silberschatz 9th Edition chapter closing artwork.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- SECTION 16: Exam Self-Check Quiz -->
+      <section id="self-quiz" class="study-section">
+        <div class="section-meta">
+          <span class="slide-badge">Interactive Exam Prep • 10 Questions</span>
+          <span id="quiz-score" class="slide-badge">0 / 10 Correct</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem;">
+          <h2 style="margin:0;">16. Lecture 8 Self-Check Quiz</h2>
+          <button type="button" id="quiz-reset" class="btn">Reset Quiz</button>
+        </div>
+        <p>
+          Test your understanding of every concept in Lecture 8 before your quiz or exam. Instant slide-referenced explanations appear after each choice.
+        </p>
+
+        <div id="quiz-container">
+          <!-- Populated by quiz.js -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Right Quick-Reference Sticky Sidebar -->
+    <aside class="toc-aside" aria-label="Lecture quick stats and formulas">
+      <div class="toc-card">
+        <h2 class="toc-title">Coverage Snapshot</h2>
+        <div class="stat-row"><span>Lecture Slides Covered</span><span class="stat-val">30 / 30</span></div>
+        <div class="stat-row"><span>Visual Diagrams</span><span class="stat-val">30 Figs</span></div>
+        <div class="stat-row"><span>Coffman Conditions</span><span class="stat-val">4 Rules</span></div>
+        <div class="stat-row"><span>T0 Safe Sequence</span><span class="stat-val">&lt;1,3,4,0,2&gt;</span></div>
+        <div class="stat-row"><span>Practice Quiz</span><span class="stat-val">10 MCQs</span></div>
+      </div>
+
+      <div class="toc-card">
+        <h2 class="toc-title">Key Formulas</h2>
+        <p class="toc-formula">Need = Max − Alloc</p>
+        <p class="toc-formula">Need_i ≤ Work ⇒ Run Pi</p>
+        <p class="toc-formula">Work = Work + Alloc_i</p>
+      </div>
+
+      <div class="toc-card">
+        <h2 class="toc-title">Quick Actions</h2>
+        <div style="display:grid;gap:0.5rem;">
+          <a href="#rag-graphs" class="btn" style="width:100%;">RAG Cycle Cases</a>
+          <a href="#prevention" class="btn" style="width:100%;">Prevention Table</a>
+          <a href="#bankers-example" class="btn btn-primary" style="width:100%;">Run Banker's Sim</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Native Accessible Lightbox Dialog -->
+  <dialog id="img-lightbox" class="lightbox-dialog" aria-labelledby="lightbox-caption">
+    <div class="lightbox-inner">
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="assets/img/diagrams/01-lecture-roadmap.svg" alt="Expanded diagram preview">
+      </div>
+      <div class="lightbox-bar">
+        <p id="lightbox-caption" class="lightbox-cap-text">Diagram preview</p>
+        <button type="button" id="lightbox-close" class="btn btn-primary">Close (Esc)</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <p class="footer-heading">
+      SUMMARY DEADLOCK — Operating Systems Lecture 8 (Chapter 7: Deadlocks)
+    </p>
+    <p style="margin:0;">
+      Complete Slide-by-Slide Study Reference based on Silberschatz, Galvin &amp; Gagne, <em>Operating System Concepts</em> (9th Edition).
+    </p>
+  </footer>
+
+  <script type="module" src="assets/js/bankers.js"></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/quiz.js" defer></script>
+</body>
+</html>

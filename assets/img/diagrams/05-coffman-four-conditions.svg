@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" role="img" aria-label="Four Necessary Conditions for Deadlock Characterization">
+
+  <defs>
+    <style>
+      .t-title { font: 700 18px 'Inter', system-ui, sans-serif; fill: #1E1B4B; }
+      .t-sub   { font: 500 13px 'Inter', system-ui, sans-serif; fill: #475569; }
+      .t-lbl   { font: 600 14px 'Inter', system-ui, sans-serif; fill: #1E1B4B; }
+      .t-sm    { font: 500 12px 'Inter', system-ui, sans-serif; fill: #334155; }
+      .t-mono  { font: 600 13px 'JetBrains Mono', Consolas, monospace; fill: #1E1B4B; }
+      .t-inv   { font: 700 14px 'Inter', system-ui, sans-serif; fill: #FFFFFF; }
+    </style>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="340" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="440" y="34" text-anchor="middle" class="t-title">Slide 8: Deadlock Characterization — 4 Necessary Conditions</text>
+  <text x="440" y="54" text-anchor="middle" class="t-sub">Deadlock can arise ONLY IF all four conditions hold simultaneously</text>
+
+  <!-- Card 1 -->
+  <rect x="28" y="74" width="380" height="112" rx="12" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+  <circle cx="62" cy="108" r="18" fill="#4F46E5"/>
+  <text x="62" y="113" text-anchor="middle" class="t-inv">1</text>
+  <text x="90" y="106" class="t-lbl">Mutual Exclusion</text>
+  <text x="90" y="126" class="t-sm">Only ONE process at a time can use a resource.</text>
+  <text x="90" y="146" class="t-sm">Other requesting processes must wait until release.</text>
+  <text x="90" y="168" class="t-mono" style="fill:#4F46E5;font-size:11px">[P1 in R]   P2 (blocked outside)</text>
+
+  <!-- Card 2 -->
+  <rect x="472" y="74" width="380" height="112" rx="12" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+  <circle cx="506" cy="108" r="18" fill="#4F46E5"/>
+  <text x="506" y="113" text-anchor="middle" class="t-inv">2</text>
+  <text x="534" y="106" class="t-lbl">Hold and Wait</text>
+  <text x="534" y="126" class="t-sm">A process holds at least one resource while</text>
+  <text x="534" y="146" class="t-sm">waiting to acquire additional resources held by others.</text>
+  <text x="534" y="168" class="t-mono" style="fill:#4F46E5;font-size:11px">R1 → (P1) - - waits - -&gt; R2</text>
+
+  <!-- Card 3 -->
+  <rect x="28" y="204" width="380" height="112" rx="12" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+  <circle cx="62" cy="238" r="18" fill="#4F46E5"/>
+  <text x="62" y="243" text-anchor="middle" class="t-inv">3</text>
+  <text x="90" y="236" class="t-lbl">No Preemption</text>
+  <text x="90" y="256" class="t-sm">Resources cannot be taken away by force.</text>
+  <text x="90" y="276" class="t-sm">Only the holding process releases voluntarily after use.</text>
+  <text x="90" y="298" class="t-mono" style="fill:#4F46E5;font-size:11px">OS cannot yank R1 from P1</text>
+
+  <!-- Card 4 -->
+  <rect x="472" y="204" width="380" height="112" rx="12" fill="#FFFFFF" stroke="#EA580C" stroke-width="2"/>
+  <circle cx="506" cy="238" r="18" fill="#EA580C"/>
+  <text x="506" y="243" text-anchor="middle" class="t-inv">4</text>
+  <text x="534" y="236" class="t-lbl">Circular Wait</text>
+  <text x="534" y="256" class="t-sm">Closed chain {P0, P1, …, Pn}: P0 waits for P1,</text>
+  <text x="534" y="276" class="t-sm">P1 waits for P2, …, Pn−1 waits for Pn, Pn waits for P0.</text>
+  <text x="534" y="298" class="t-mono" style="fill:#EA580C;font-size:11px">P0 → P1 → P2 → … → Pn → P0</text>
+
+  <!-- Center AND badge -->
+  <circle cx="440" cy="195" r="28" fill="#EA580C" stroke="#FFFFFF" stroke-width="4"/>
+  <text x="440" y="193" text-anchor="middle" class="t-inv" style="font-size:11px">ALL 4</text>
+  <text x="440" y="207" text-anchor="middle" class="t-inv" style="font-size:10px">AND</text>
+</svg>

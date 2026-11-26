@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 300" role="img" aria-label="Safe, Unsafe, and Deadlock State Spaces">
+
+  <defs>
+    <style>
+      .t-title { font: 700 18px 'Inter', system-ui, sans-serif; fill: #1E1B4B; }
+      .t-sub   { font: 500 13px 'Inter', system-ui, sans-serif; fill: #475569; }
+      .t-lbl   { font: 600 14px 'Inter', system-ui, sans-serif; fill: #1E1B4B; }
+      .t-sm    { font: 500 12px 'Inter', system-ui, sans-serif; fill: #334155; }
+      .t-mono  { font: 600 13px 'JetBrains Mono', Consolas, monospace; fill: #1E1B4B; }
+      .t-inv   { font: 700 14px 'Inter', system-ui, sans-serif; fill: #FFFFFF; }
+    </style>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="840" height="300" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="420" y="34" text-anchor="middle" class="t-title">Slides 19–20: Safe, Unsafe, and Deadlock State Spaces</text>
+
+  <!-- Outer box -->
+  <rect x="50" y="56" width="420" height="218" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2.5"/>
+  <!-- Safe lower polygon -->
+  <polygon points="50,176 470,132 470,274 50,274" fill="#ECFDF5" stroke="#059669" stroke-width="2.5"/>
+  <text x="380" y="226" text-anchor="middle" class="t-title" style="fill:#065F46">SAFE STATE</text>
+  <text x="350" y="248" text-anchor="middle" class="t-sm" style="fill:#065F46">Safe sequence &lt;P1,…,Pn&gt; exists ⇒ NO Deadlock</text>
+
+  <!-- Unsafe label -->
+  <text x="385" y="88" text-anchor="middle" class="t-title" style="fill:#B45309">UNSAFE</text>
+  <text x="375" y="108" text-anchor="middle" class="t-sm" style="fill:#92400E">Possibility of deadlock</text>
+
+  <!-- Deadlock subset box -->
+  <rect x="82" y="74" width="180" height="68" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.5"/>
+  <text x="172" y="105" text-anchor="middle" class="t-lbl" style="fill:#991B1B;font-size:16px">DEADLOCK</text>
+  <text x="172" y="125" text-anchor="middle" class="t-sm" style="fill:#991B1B">Subset of Unsafe</text>
+
+  <!-- Right explanation bullets -->
+  <rect x="500" y="62" width="305" height="206" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="520" y="92" class="t-lbl">Key Exam Distinctions (Slide 20):</text>
+  <text x="520" y="120" class="t-sm">1. Safe State ⇒ Guaranteed NO deadlock.</text>
+  <text x="520" y="148" class="t-sm">2. Unsafe State ≠ Deadlock! Unsafe means</text>
+  <text x="520" y="166" class="t-sm">   the OS can no longer PREVENT processes</text>
+  <text x="520" y="184" class="t-sm">   from requesting in a way that deadlocks.</text>
+  <text x="520" y="214" class="t-sm">3. Deadlock Avoidance acts as a strict</text>
+  <text x="520" y="232" class="t-sm" style="font-weight:700;fill:#059669">   gatekeeper: NEVER cross into Unsafe!</text>
+</svg>

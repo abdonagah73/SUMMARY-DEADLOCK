@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 280" role="img" aria-label="Basic Facts: Cycle versus Deadlock Decision Flowchart">
+
+  <defs>
+    <style>
+      .t-title { font: 700 18px 'Inter', system-ui, sans-serif; fill: #1E1B4B; }
+      .t-sub   { font: 500 13px 'Inter', system-ui, sans-serif; fill: #475569; }
+      .t-lbl   { font: 600 14px 'Inter', system-ui, sans-serif; fill: #1E1B4B; }
+      .t-sm    { font: 500 12px 'Inter', system-ui, sans-serif; fill: #334155; }
+      .t-mono  { font: 600 13px 'JetBrains Mono', Consolas, monospace; fill: #1E1B4B; }
+      .t-inv   { font: 700 14px 'Inter', system-ui, sans-serif; fill: #FFFFFF; }
+    </style>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="860" height="280" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="430" y="34" text-anchor="middle" class="t-title">Slide 15: Basic Facts — Does a Cycle Mean Deadlock?</text>
+
+  <!-- Start Question -->
+  <rect x="40" y="105" width="210" height="72" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5"/>
+  <text x="145" y="136" text-anchor="middle" class="t-lbl">Does the RAG contain</text>
+  <text x="145" y="156" text-anchor="middle" class="t-lbl">a directed cycle?</text>
+
+  <!-- Branch NO -->
+  <path d="M 145 105 L 145 68 L 545 68" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-green)"/>
+  <text x="200" y="60" class="t-sm" style="fill:#065F46;font-weight:700">NO Cycles</text>
+  <rect x="550" y="44" width="270" height="52" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="685" y="68" text-anchor="middle" class="t-lbl" style="fill:#065F46">NO DEADLOCK (100% Safe)</text>
+  <text x="685" y="86" text-anchor="middle" class="t-sm">A cycle is necessary for deadlock</text>
+
+  <!-- Branch YES -->
+  <line x1="250" y1="141" x2="328" y2="141" stroke="#EA580C" stroke-width="2.5" marker-end="url(#arr-danger)"/>
+  <text x="289" y="132" text-anchor="middle" class="t-sm" style="fill:#9A3412;font-weight:700">YES</text>
+
+  <!-- Second Question -->
+  <rect x="332" y="105" width="180" height="72" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+  <text x="422" y="136" text-anchor="middle" class="t-lbl">Instances per</text>
+  <text x="422" y="156" text-anchor="middle" class="t-lbl">resource type?</text>
+
+  <!-- Single instance -->
+  <path d="M 512 128 L 546 128" fill="none" stroke="#EA580C" stroke-width="2.5" marker-end="url(#arr-danger)"/>
+  <rect x="550" y="108" width="270" height="68" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+  <text x="685" y="131" text-anchor="middle" class="t-lbl" style="fill:#991B1B">ONLY 1 INSTANCE ⇒ DEADLOCK!</text>
+  <text x="685" y="151" text-anchor="middle" class="t-sm">Cycle is both necessary &amp; sufficient</text>
+  <text x="685" y="167" text-anchor="middle" class="t-sm">(Slide 13 example)</text>
+
+  <!-- Multiple instances -->
+  <path d="M 422 177 L 422 224 L 546 224" fill="none" stroke="#4F46E5" stroke-width="2.5" marker-end="url(#arr-indigo)"/>
+  <rect x="550" y="190" width="270" height="70" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+  <text x="685" y="213" text-anchor="middle" class="t-lbl" style="fill:#3730A3">SEVERAL ⇒ POSSIBILITY ONLY</text>
+  <text x="685" y="233" text-anchor="middle" class="t-sm">Cycle is necessary, NOT sufficient</text>
+  <text x="685" y="249" text-anchor="middle" class="t-sm">(P2/P4 may release &amp; break cycle — Slide 14)</text>
+</svg>

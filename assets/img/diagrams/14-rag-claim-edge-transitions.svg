@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 250" role="img" aria-label="RAG Avoidance Scheme: Claim Edge to Request Edge to Assignment Edge">
+
+  <defs>
+    <style>
+      .t-title { font: 700 18px 'Inter', system-ui, sans-serif; fill: #1E1B4B; }
+      .t-sub   { font: 500 13px 'Inter', system-ui, sans-serif; fill: #475569; }
+      .t-lbl   { font: 600 14px 'Inter', system-ui, sans-serif; fill: #1E1B4B; }
+      .t-sm    { font: 500 12px 'Inter', system-ui, sans-serif; fill: #334155; }
+      .t-mono  { font: 600 13px 'JetBrains Mono', Consolas, monospace; fill: #1E1B4B; }
+      .t-inv   { font: 700 14px 'Inter', system-ui, sans-serif; fill: #FFFFFF; }
+    </style>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="250" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="440" y="34" text-anchor="middle" class="t-title">Slides 22–25: Resource-Allocation Graph Avoidance (Single Instance)</text>
+  <text x="440" y="54" text-anchor="middle" class="t-sub">Grant request ONLY IF converting Pi → Rj into Rj → Pi creates NO cycle (including dashed claim edges!)</text>
+
+  <!-- Stage 1 -->
+  <rect x="24" y="78" width="256" height="146" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="152" y="102" text-anchor="middle" class="t-lbl">1. Claim Edge (Pi ⇢ Rj)</text>
+  <circle cx="86" cy="152" r="22" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+  <text x="86" y="157" text-anchor="middle" class="t-lbl">Pi</text>
+  <rect x="192" y="130" width="44" height="44" rx="6" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+  <text x="214" y="157" text-anchor="middle" class="t-lbl">Rj</text>
+  <line x1="108" y1="152" x2="188" y2="152" stroke="#4F46E5" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arr-indigo)"/>
+  <text x="152" y="204" text-anchor="middle" class="t-sm">Declared a priori (future need)</text>
+
+  <line x1="280" y1="151" x2="308" y2="151" stroke="#334155" stroke-width="2" marker-end="url(#arr-slate)"/>
+
+  <!-- Stage 2 -->
+  <rect x="312" y="78" width="256" height="146" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="440" y="102" text-anchor="middle" class="t-lbl">2. Request Edge (Pi → Rj)</text>
+  <circle cx="374" cy="152" r="22" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+  <text x="374" y="157" text-anchor="middle" class="t-lbl">Pi</text>
+  <rect x="480" y="130" width="44" height="44" rx="6" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+  <text x="502" y="157" text-anchor="middle" class="t-lbl">Rj</text>
+  <line x1="396" y1="152" x2="476" y2="152" stroke="#EA580C" stroke-width="2.5" marker-end="url(#arr-danger)"/>
+  <text x="440" y="204" text-anchor="middle" class="t-sm">Pi now asks for Rj</text>
+
+  <line x1="568" y1="151" x2="596" y2="151" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <!-- Stage 3 -->
+  <rect x="600" y="78" width="256" height="146" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="728" y="102" text-anchor="middle" class="t-lbl" style="fill:#065F46">3. Assignment (Rj → Pi)</text>
+  <circle cx="662" cy="152" r="22" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+  <text x="662" y="157" text-anchor="middle" class="t-lbl">Pi</text>
+  <rect x="768" y="130" width="44" height="44" rx="6" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+  <text x="790" y="157" text-anchor="middle" class="t-lbl">Rj</text>
+  <line x1="768" y1="152" x2="688" y2="152" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-green)"/>
+  <text x="728" y="200" text-anchor="middle" class="t-sm">Granted if NO cycle!</text>
+  <text x="728" y="216" text-anchor="middle" class="t-sm" style="font-size:11px">(Release reconverts back to Claim ⇢)</text>
+</svg>

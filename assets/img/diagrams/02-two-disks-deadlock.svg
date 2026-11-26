@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" role="img" aria-label="Two Disk Drives Deadlock Example between P1 and P2">
+
+  <defs>
+    <style>
+      .t-title { font: 700 18px 'Inter', system-ui, sans-serif; fill: #1E1B4B; }
+      .t-sub   { font: 500 13px 'Inter', system-ui, sans-serif; fill: #475569; }
+      .t-lbl   { font: 600 14px 'Inter', system-ui, sans-serif; fill: #1E1B4B; }
+      .t-sm    { font: 500 12px 'Inter', system-ui, sans-serif; fill: #334155; }
+      .t-mono  { font: 600 13px 'JetBrains Mono', Consolas, monospace; fill: #1E1B4B; }
+      .t-inv   { font: 700 14px 'Inter', system-ui, sans-serif; fill: #FFFFFF; }
+    </style>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="860" height="320" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="430" y="34" text-anchor="middle" class="t-title">Slide 3 Example: Two Disk Drives Deadlock</text>
+  <text x="430" y="54" text-anchor="middle" class="t-sub">Each process holds 1 disk drive and waits indefinitely for the other drive</text>
+
+  <!-- Process P1 -->
+  <circle cx="170" cy="175" r="46" fill="#4F46E5"/>
+  <text x="170" y="172" text-anchor="middle" class="t-inv" style="font-size:18px">P1</text>
+  <text x="170" y="191" text-anchor="middle" class="t-inv" style="font-size:11px;font-weight:500">Blocked</text>
+
+  <!-- Process P2 -->
+  <circle cx="690" cy="175" r="46" fill="#4F46E5"/>
+  <text x="690" y="172" text-anchor="middle" class="t-inv" style="font-size:18px">P2</text>
+  <text x="690" y="191" text-anchor="middle" class="t-inv" style="font-size:11px;font-weight:500">Blocked</text>
+
+  <!-- Disk Drive 1 -->
+  <rect x="355" y="82" width="150" height="62" rx="10" fill="#FFFFFF" stroke="#334155" stroke-width="2.5"/>
+  <circle cx="382" cy="113" r="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+  <circle cx="382" cy="113" r="4" fill="#4F46E5"/>
+  <text x="406" y="109" class="t-lbl">Disk Drive 1</text>
+  <text x="406" y="126" class="t-sm">1 Instance (Held)</text>
+
+  <!-- Disk Drive 2 -->
+  <rect x="355" y="208" width="150" height="62" rx="10" fill="#FFFFFF" stroke="#334155" stroke-width="2.5"/>
+  <circle cx="382" cy="239" r="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+  <circle cx="382" cy="239" r="4" fill="#4F46E5"/>
+  <text x="406" y="235" class="t-lbl">Disk Drive 2</text>
+  <text x="406" y="252" class="t-sm">1 Instance (Held)</text>
+
+  <!-- Assignment D1 -> P1 -->
+  <path d="M 355 113 Q 260 113 212 148" fill="none" stroke="#059669" stroke-width="3" marker-end="url(#arr-green)"/>
+  <rect x="232" y="96" width="96" height="22" rx="6" fill="#ECFDF5" stroke="#059669"/>
+  <text x="280" y="111" text-anchor="middle" class="t-sm" style="fill:#065F46;font-weight:700">Held by P1</text>
+
+  <!-- Request P2 -> D1 -->
+  <path d="M 648 148 Q 595 113 508 113" fill="none" stroke="#EA580C" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arr-danger)"/>
+  <rect x="530" y="96" width="110" height="22" rx="6" fill="#FFF7ED" stroke="#EA580C"/>
+  <text x="585" y="111" text-anchor="middle" class="t-sm" style="fill:#9A3412;font-weight:700">P2 Waits for D1</text>
+
+  <!-- Assignment D2 -> P2 -->
+  <path d="M 505 239 Q 600 239 648 202" fill="none" stroke="#059669" stroke-width="3" marker-end="url(#arr-green)"/>
+  <rect x="532" y="248" width="96" height="22" rx="6" fill="#ECFDF5" stroke="#059669"/>
+  <text x="580" y="263" text-anchor="middle" class="t-sm" style="fill:#065F46;font-weight:700">Held by P2</text>
+
+  <!-- Request P1 -> D2 -->
+  <path d="M 212 202 Q 265 239 352 239" fill="none" stroke="#EA580C" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arr-danger)"/>
+  <rect x="220" y="248" width="110" height="22" rx="6" fill="#FFF7ED" stroke="#EA580C"/>
+  <text x="275" y="263" text-anchor="middle" class="t-sm" style="fill:#9A3412;font-weight:700">P1 Waits for D2</text>
+
+  <!-- Deadlock badge -->
+  <rect x="330" y="284" width="200" height="26" rx="13" fill="#EA580C"/>
+  <text x="430" y="301" text-anchor="middle" class="t-inv" style="font-size:12px">DEADLOCK: Closed Wait Cycle</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 260" role="img" aria-label="Resource Allocation Graph Vertices and Edges Notation">
+
+  <defs>
+    <style>
+      .t-title { font: 700 18px 'Inter', system-ui, sans-serif; fill: #1E1B4B; }
+      .t-sub   { font: 500 13px 'Inter', system-ui, sans-serif; fill: #475569; }
+      .t-lbl   { font: 600 14px 'Inter', system-ui, sans-serif; fill: #1E1B4B; }
+      .t-sm    { font: 500 12px 'Inter', system-ui, sans-serif; fill: #334155; }
+      .t-mono  { font: 600 13px 'JetBrains Mono', Consolas, monospace; fill: #1E1B4B; }
+      .t-inv   { font: 700 14px 'Inter', system-ui, sans-serif; fill: #FFFFFF; }
+    </style>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="260" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="440" y="34" text-anchor="middle" class="t-title">Slides 10–11: Resource-Allocation Graph (RAG) Notation</text>
+  <text x="440" y="54" text-anchor="middle" class="t-sub">Directed Graph G = (V, E) where V = P (Processes) ∪ R (Resource Types)</text>
+
+  <!-- Box 1: Process Vertex -->
+  <rect x="24" y="76" width="195" height="160" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <circle cx="121" cy="134" r="28" fill="#DBEAFE" stroke="#1E40AF" stroke-width="2.5"/>
+  <text x="121" y="140" text-anchor="middle" class="t-lbl" style="font-size:16px">Pi</text>
+  <text x="121" y="192" text-anchor="middle" class="t-lbl">Process Vertex</text>
+  <text x="121" y="212" text-anchor="middle" class="t-sm">P = {P1, P2, …, Pn}</text>
+
+  <!-- Box 2: Resource Type with 4 instances -->
+  <rect x="236" y="76" width="195" height="160" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="291" y="104" width="84" height="58" rx="6" fill="#E2E8F0" stroke="#334155" stroke-width="2.5"/>
+  <circle cx="315" cy="121" r="6" fill="#0F172A"/>
+  <circle cx="351" cy="121" r="6" fill="#0F172A"/>
+  <circle cx="315" cy="145" r="6" fill="#0F172A"/>
+  <circle cx="351" cy="145" r="6" fill="#0F172A"/>
+  <text x="333" y="192" text-anchor="middle" class="t-lbl">Resource Type Rj</text>
+  <text x="333" y="212" text-anchor="middle" class="t-sm">4 dots = 4 instances (Wj=4)</text>
+
+  <!-- Box 3: Request Edge -->
+  <rect x="448" y="76" width="195" height="160" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <circle cx="486" cy="134" r="20" fill="#DBEAFE" stroke="#1E40AF" stroke-width="2"/>
+  <text x="486" y="139" text-anchor="middle" class="t-lbl">Pi</text>
+  <rect x="568" y="110" width="52" height="48" rx="6" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+  <circle cx="584" cy="125" r="5" fill="#0F172A"/>
+  <circle cx="604" cy="125" r="5" fill="#0F172A"/>
+  <circle cx="584" cy="143" r="5" fill="#0F172A"/>
+  <circle cx="604" cy="143" r="5" fill="#0F172A"/>
+  <line x1="506" y1="134" x2="564" y2="134" stroke="#EA580C" stroke-width="2.5" marker-end="url(#arr-danger)"/>
+  <text x="545" y="192" text-anchor="middle" class="t-lbl">Request Edge (Pi → Rj)</text>
+  <text x="545" y="212" text-anchor="middle" class="t-sm">Points to outer box Rj</text>
+
+  <!-- Box 4: Assignment Edge -->
+  <rect x="660" y="76" width="196" height="160" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <circle cx="698" cy="134" r="20" fill="#DBEAFE" stroke="#1E40AF" stroke-width="2"/>
+  <text x="698" y="139" text-anchor="middle" class="t-lbl">Pi</text>
+  <rect x="780" y="110" width="52" height="48" rx="6" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+  <circle cx="796" cy="125" r="5" fill="#0F172A"/>
+  <circle cx="816" cy="125" r="5" fill="#0F172A"/>
+  <circle cx="796" cy="143" r="5" fill="#059669"/>
+  <circle cx="816" cy="143" r="5" fill="#0F172A"/>
+  <line x1="796" y1="143" x2="721" y2="136" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-green)"/>
+  <text x="758" y="192" text-anchor="middle" class="t-lbl">Assignment (Rj → Pi)</text>
+  <text x="758" y="212" text-anchor="middle" class="t-sm">Starts at specific dot!</text>
+</svg>

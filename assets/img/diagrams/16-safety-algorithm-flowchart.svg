@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 295" role="img" aria-label="Safety Algorithm Steps and Slide 30 Safe Sequence Trace">
+
+  <defs>
+    <style>
+      .t-title { font: 700 18px 'Inter', system-ui, sans-serif; fill: #1E1B4B; }
+      .t-sub   { font: 500 13px 'Inter', system-ui, sans-serif; fill: #475569; }
+      .t-lbl   { font: 600 14px 'Inter', system-ui, sans-serif; fill: #1E1B4B; }
+      .t-sm    { font: 500 12px 'Inter', system-ui, sans-serif; fill: #334155; }
+      .t-mono  { font: 600 13px 'JetBrains Mono', Consolas, monospace; fill: #1E1B4B; }
+      .t-inv   { font: 700 14px 'Inter', system-ui, sans-serif; fill: #FFFFFF; }
+    </style>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="295" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="450" y="32" text-anchor="middle" class="t-title">Slides 28 &amp; 30: Safety Algorithm + Worked Safe Sequence &lt;P1, P3, P4, P0, P2&gt;</text>
+
+  <!-- Step boxes top row -->
+  <rect x="24" y="52" width="205" height="82" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+  <text x="38" y="74" class="t-lbl" style="fill:#4F46E5">1. Initialize</text>
+  <text x="38" y="96" class="t-mono" style="font-size:12px">Work = Available</text>
+  <text x="38" y="116" class="t-mono" style="font-size:12px">Finish[0..n−1] = false</text>
+
+  <line x1="229" y1="93" x2="253" y2="93" stroke="#4F46E5" stroke-width="2.5" marker-end="url(#arr-indigo)"/>
+
+  <rect x="257" y="52" width="225" height="82" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+  <text x="271" y="74" class="t-lbl" style="fill:#4F46E5">2. Find Process i</text>
+  <text x="271" y="96" class="t-mono" style="font-size:12px">(a) Finish[i] == false</text>
+  <text x="271" y="116" class="t-mono" style="font-size:12px">(b) Need[i] ≤ Work</text>
+
+  <line x1="482" y1="93" x2="506" y2="93" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-green)"/>
+
+  <rect x="510" y="52" width="215" height="82" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="524" y="74" class="t-lbl" style="fill:#065F46">3. Simulate Completion</text>
+  <text x="524" y="96" class="t-mono" style="font-size:12px">Work += Allocation[i]</text>
+  <text x="524" y="116" class="t-mono" style="font-size:12px">Finish[i] = true (repeat 2)</text>
+
+  <line x1="725" y1="93" x2="749" y2="93" stroke="#334155" stroke-width="2.5" marker-end="url(#arr-slate)"/>
+
+  <rect x="753" y="52" width="123" height="82" rx="10" fill="#1E1B4B"/>
+  <text x="814" y="78" text-anchor="middle" class="t-inv" style="font-size:13px">4. Verdict</text>
+  <text x="814" y="100" text-anchor="middle" class="t-inv" style="font-size:11px;font-weight:500">All Finish==true</text>
+  <text x="814" y="118" text-anchor="middle" class="t-inv" style="font-size:12px;fill:#6EE7B7">⇒ SAFE!</text>
+
+  <!-- Worked Example Timeline Bottom -->
+  <rect x="24" y="154" width="852" height="120" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="44" y="178" class="t-lbl">Slide 30 Execution Trace (Work Vector Growth as Each Process Finishes &amp; Releases Allocation):</text>
+
+  <!-- Start Work -->
+  <rect x="42" y="196" width="108" height="58" rx="8" fill="#F1F5F9" stroke="#64748B"/>
+  <text x="96" y="217" text-anchor="middle" class="t-sm" style="font-weight:700">Initial T0</text>
+  <text x="96" y="240" text-anchor="middle" class="t-mono">[3, 3, 2]</text>
+
+  <line x1="150" y1="225" x2="174" y2="225" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-green)"/>
+
+  <!-- P1 -->
+  <rect x="178" y="196" width="118" height="58" rx="8" fill="#ECFDF5" stroke="#059669"/>
+  <text x="237" y="217" text-anchor="middle" class="t-sm" style="fill:#065F46;font-weight:700">P1 (+2,0,0)</text>
+  <text x="237" y="240" text-anchor="middle" class="t-mono">[5, 3, 2]</text>
+
+  <line x1="296" y1="225" x2="320" y2="225" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-green)"/>
+
+  <!-- P3 -->
+  <rect x="324" y="196" width="118" height="58" rx="8" fill="#ECFDF5" stroke="#059669"/>
+  <text x="383" y="217" text-anchor="middle" class="t-sm" style="fill:#065F46;font-weight:700">P3 (+2,1,1)</text>
+  <text x="383" y="240" text-anchor="middle" class="t-mono">[7, 4, 3]</text>
+
+  <line x1="442" y1="225" x2="466" y2="225" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-green)"/>
+
+  <!-- P4 -->
+  <rect x="470" y="196" width="118" height="58" rx="8" fill="#ECFDF5" stroke="#059669"/>
+  <text x="529" y="217" text-anchor="middle" class="t-sm" style="fill:#065F46;font-weight:700">P4 (+0,0,2)</text>
+  <text x="529" y="240" text-anchor="middle" class="t-mono">[7, 4, 5]</text>
+
+  <line x1="588" y1="225" x2="612" y2="225" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-green)"/>
+
+  <!-- P0 -->
+  <rect x="616" y="196" width="112" height="58" rx="8" fill="#ECFDF5" stroke="#059669"/>
+  <text x="672" y="217" text-anchor="middle" class="t-sm" style="fill:#065F46;font-weight:700">P0 (+0,1,0)</text>
+  <text x="672" y="240" text-anchor="middle" class="t-mono">[7, 5, 5]</text>
+
+  <line x1="728" y1="225" x2="748" y2="225" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-green)"/>
+
+  <!-- P2 -->
+  <rect x="752" y="196" width="110" height="58" rx="8" fill="#059669"/>
+  <text x="807" y="217" text-anchor="middle" class="t-inv" style="font-size:12px">P2 (+3,0,2)</text>
+  <text x="807" y="240" text-anchor="middle" class="t-inv" style="font-family:monospace">[10, 5, 7]</text>
+</svg>

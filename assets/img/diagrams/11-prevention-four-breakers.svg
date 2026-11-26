@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 310" role="img" aria-label="Deadlock Prevention: How to Break Each Condition">
+
+  <defs>
+    <style>
+      .t-title { font: 700 18px 'Inter', system-ui, sans-serif; fill: #1E1B4B; }
+      .t-sub   { font: 500 13px 'Inter', system-ui, sans-serif; fill: #475569; }
+      .t-lbl   { font: 600 14px 'Inter', system-ui, sans-serif; fill: #1E1B4B; }
+      .t-sm    { font: 500 12px 'Inter', system-ui, sans-serif; fill: #334155; }
+      .t-mono  { font: 600 13px 'JetBrains Mono', Consolas, monospace; fill: #1E1B4B; }
+      .t-inv   { font: 700 14px 'Inter', system-ui, sans-serif; fill: #FFFFFF; }
+    </style>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="310" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="440" y="34" text-anchor="middle" class="t-title">Slide 17: Deadlock Prevention — Breaking At Least One Condition</text>
+
+  <!-- Row 1 -->
+  <rect x="28" y="54" width="824" height="54" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="40" y="65" width="185" height="32" rx="6" fill="#EEF2FF"/>
+  <text x="132" y="86" text-anchor="middle" class="t-lbl" style="fill:#4F46E5">1. Mutual Exclusion</text>
+  <text x="245" y="79" class="t-sm" style="font-weight:700">How to break: Make resources sharable (e.g., read-only files).</text>
+  <text x="245" y="97" class="t-sm">Limitation: Impossible for intrinsically non-sharable hardware (printers, mutexes).</text>
+
+  <!-- Row 2 -->
+  <rect x="28" y="118" width="824" height="54" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="40" y="129" width="185" height="32" rx="6" fill="#EEF2FF"/>
+  <text x="132" y="150" text-anchor="middle" class="t-lbl" style="fill:#4F46E5">2. Hold and Wait</text>
+  <text x="245" y="143" class="t-sm" style="font-weight:700">How to break: Request ONLY when holding 0 resources (or request all upfront).</text>
+  <text x="245" y="161" class="t-sm">Limitation: Low resource utilization &amp; possible starvation for popular resources.</text>
+
+  <!-- Row 3 -->
+  <rect x="28" y="182" width="824" height="54" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="40" y="193" width="185" height="32" rx="6" fill="#EEF2FF"/>
+  <text x="132" y="214" text-anchor="middle" class="t-lbl" style="fill:#4F46E5">3. No Preemption</text>
+  <text x="245" y="207" class="t-sm" style="font-weight:700">How to break: If request fails, OS reclaims currently held resources; restart later.</text>
+  <text x="245" y="225" class="t-sm">Limitation: Practical mainly for CPU registers &amp; memory whose state is easy to save.</text>
+
+  <!-- Row 4 -->
+  <rect x="28" y="246" width="824" height="54" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <rect x="40" y="257" width="185" height="32" rx="6" fill="#059669"/>
+  <text x="132" y="278" text-anchor="middle" class="t-inv">4. Circular Wait ★</text>
+  <text x="245" y="271" class="t-sm" style="font-weight:700;fill:#065F46">How to break: Impose total ordering R1 &lt; R2 &lt; … &lt; Rm; acquire strictly in order!</text>
+  <text x="245" y="289" class="t-sm">Most practical prevention technique in real operating systems &amp; lock hierarchies.</text>
+</svg>
